@@ -1,7 +1,18 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
-  /* config options here */
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+    domains: [
+      "oxfordlearning.com",
+      "img.freepik.com",
+      "encrypted-tbn0.gstatic.com",
+      "i.pinimg.com",
+      "www.lrischool.edu.np",
+      "plus.unsplash.com",
+      "media.gettyimages.com",
+      "images.unsplash.com",
+      "res.cloudinary.com" // <- remove http://
+    ],
+  },
 };
 
-export default nextConfig;
+module.exports = nextConfig;
