@@ -9,20 +9,6 @@ import { Skeleton } from "../ui/skeleton";
 
 const TopBar = () => {
   const { data, loading } = useContactInfo();
-  // const [data, setData] = useState<Info >();
-  // useEffect(() => {
-  //   const fetchData = () => {
-  //     axiosInstance
-  //       .get("/contact/")
-  //       .then(res => {
-  //         setData(res.data[0]);
-  //       })
-  //       .catch(err => {
-  //         console.log(err);
-  //       });
-  //   };
-  //   fetchData();
-  // }, []);
 
   return (
     <div className="flex justify-between items-center  px-4  text-sm bg-gray-200">
@@ -30,7 +16,11 @@ const TopBar = () => {
         <div className="flex items-center gap-2">
           <IoMailOpenOutline size={20} />{" "}
           <div>
-            {loading ? <Skeleton className="bg-gray-300 w-32 h-4" /> : data?.email}
+            {loading ? (
+              <Skeleton className="bg-gray-300 w-32 h-4" />
+            ) : (
+              data?.email
+            )}
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -45,7 +35,7 @@ const TopBar = () => {
         </div>
       </div>
       <div>
-        <Image src="/logo.png" alt="School Logo" width={100} height={100} />
+        <Image src="/toplogo.png" alt="School Logo" width={100} height={100} />
       </div>
       <div className="sm:flex items-center gap-4 hidden">
         <Link

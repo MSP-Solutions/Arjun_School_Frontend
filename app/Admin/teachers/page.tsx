@@ -45,10 +45,7 @@ const teacherSchema = z.object({
   subject: z.string().nonempty("Subject is required"),
   teacher_role: z.string().nonempty("Teacher role is required"),
   teachingClasses: z.string(),
-  imageUrl: z
-    .any()
-    .refine(file => file instanceof File, "Image is required")
-    .optional(),
+  imageUrl: z.any().optional(),
 });
 
 type TeacherFormValues = z.infer<typeof teacherSchema>;
@@ -59,6 +56,8 @@ const AdminTeacherPage = () => {
   const [editing, setEditing] = useState<TeacherData | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageError, setImageError] = useState<string | null>(null);
+
   const [loadingForm, setLoadingForm] = useState(false);
 
   // View modal state
@@ -91,11 +90,11 @@ const AdminTeacherPage = () => {
   /* ---------------- FETCH TEACHERS ---------------- */
   const fetchTeachers = () => {
     axiosMultipartInstance
-      .get<PageResponse>(`/teacher/?name=${search}&page=${page}&size=${size}`)
+      .get<PageResponse>(`/teacher?name=${search}&page=${page}&size=${size}`)
       .then(res => {
         setLoading(false);
         const data = res.data;
-        setTeachers(data?.data ?? []);
+        setTeachers(data?.teachers ?? []);
         setTotalPages(data?.totalPages ?? 0);
       })
       .catch(err => {
@@ -113,8 +112,24 @@ const AdminTeacherPage = () => {
   /* ---------------- IMAGE DROPZONE ---------------- */
   const onDrop = (files: File[]) => {
     if (!files.length) return;
-    setValue("imageUrl", files[0]);
-    setImagePreview(URL.createObjectURL(files[0]));
+
+    const file = files[0];
+
+    // Validate file type
+    if (!["image/jpeg", "image/png"].includes(file.type)) {
+      setImageError("Only JPG/PNG images are allowed");
+      return;
+    }
+
+    // Validate file size (10MB max)
+    if (file.size > 10_000_000) {
+      setImageError("File size must be less than 10MB");
+      return;
+    }
+
+    setValue("imageUrl", file); // RHF state
+    setImagePreview(URL.createObjectURL(file));
+    setImageError(null); // clear error
   };
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -134,6 +149,7 @@ const AdminTeacherPage = () => {
     });
     setEditing(null);
     setImagePreview(null);
+     setImageError(null)
     setIsModalOpen(true);
   };
 
@@ -147,10 +163,17 @@ const AdminTeacherPage = () => {
     });
     setEditing(item);
     setImagePreview(item.image as string);
+     setImageError(null)
     setIsModalOpen(true);
   };
 
   const onSubmit = (data: TeacherFormValues) => {
+    // Require image only in add mode
+    if (!data.imageUrl && !editing) {
+      setImageError("Image is required");
+      return;
+    }
+
     setLoadingForm(true);
     const formData = new FormData();
     formData.append("name", data.name);
@@ -460,10 +483,10 @@ const AdminTeacherPage = () => {
             {/* IMAGE DROPZONE */}
             <div
               {...getRootProps()}
-              className={`border-2 border-dashed rounded p-6 text-center cursor-pointer transition-colors duration-200
-                ${isDragActive ? "border-blue-500 bg-blue-50" : ""}
-                ${errors.imageUrl ? "border-red-500 bg-red-50" : !isDragActive ? "border-gray-300" : ""}
-              `}
+              className={`border-2 border-dashed rounded p-6 text-center cursor-pointer
+    ${isDragActive ? "border-blue-500 bg-blue-50" : "border-gray-300"}
+    ${imageError ? "border-red-500 bg-red-50" : ""}
+  `}
             >
               <input {...getInputProps()} />
               {isDragActive
@@ -472,11 +495,7 @@ const AdminTeacherPage = () => {
                   ? "Image selected"
                   : "Drag & drop image or click"}
             </div>
-            {errors.imageUrl && (
-              <p className="text-red-500 text-sm -mt-4">
-                {errors.imageUrl.message?.toString()}
-              </p>
-            )}
+            <p className="text-red-500 text-sm -mt-2">{imageError}</p>
 
             {imagePreview && (
               <Image
@@ -511,9 +530,9 @@ const AdminTeacherPage = () => {
                   </span>
                 )}
               </Button>
-              <Button variant="outline" onClick={() => setIsModalOpen(false)}>
+              {/* <Button variant="outline" onClick={() => setIsModalOpen(false)}>
                 Cancel
-              </Button>
+              </Button> */}
 
               <Button
                 type="button"

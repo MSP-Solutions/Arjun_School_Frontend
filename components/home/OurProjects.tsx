@@ -62,20 +62,24 @@ const OurProjects: React.FC = () => {
           ) : (
             eventsData.map((project, index) => (
               <SwiperSlide key={index}>
-                <div className="relative w-full h-64 md:h-96 rounded-lg overflow-hidden shadow-lg">
-                  <Image
-                    src={project.files[0] || "/placeholder.png"}
-                    alt={project.title ?? "projectimage"}
-                    fill
-                    className="object-cover"
-                    priority
+                <div
+                  className="w-full h-64 md:h-96 rounded-lg shadow-lg 
+             bg-cover bg-center 
+             flex flex-col justify-end 
+             p-4 text-white"
+                  style={{
+                    backgroundImage: `linear-gradient(
+      to top,
+      rgba(0,0,0,0.6),
+      rgba(0,0,0,0.2)
+    ), url(${project.files?.[0] || "/placeholder.png"})`,
+                  }}
+                >
+                  <p className="text-h3 font-semibold">{project.title}</p>
+                  <p
+                    className="text-sm line-clap-2 truncate"
+                    dangerouslySetInnerHTML={{ __html: project.description }}
                   />
-                  <div className="absolute bottom-10 left-0 w-full bg-opacity-40 text-secondary p-2 ">
-                    {project.title}
-                  </div>
-                  <p className="absolute text-h3 bottom-0 left-0 w-full  bg-opacity-40 p-2 text-primary">
-                    {project.description}
-                  </p>
                 </div>
               </SwiperSlide>
             ))

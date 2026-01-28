@@ -19,7 +19,7 @@ const Page = () => {
     e.preventDefault();
     setLoading(true);
     axiosAuthInstance
-      .post("/login", { email, password })
+      .post("/auth/login", { email, password })
       .then(res => {
         setUserCookie(res.data);
         toast.success("Login successful");

@@ -141,7 +141,7 @@ const NewsComponent = () => {
                 </div>
 
                 <div className="p-4 flex flex-col">
-                  <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
+                  <h3 className="text-xl font-semibold ">{item.title}</h3>
                   <p
                     className="text-gray-600 line-clamp-2"
                     dangerouslySetInnerHTML={{

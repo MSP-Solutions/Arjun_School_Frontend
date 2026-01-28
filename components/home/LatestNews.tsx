@@ -16,26 +16,23 @@ const LatestNews = () => {
             <Skeleton className="h-full w-full rounded-lg" />
           ) : (
             latestOne.map(item => (
-              <div key={item.id} className="absolute inset-0">
-                {/* Dynamic Background Image */}
-                <Image
-                  src={item.image ? item.image : "/placeholder.png"}
-                  alt={item.title ?? "image"}
-                  fill
-                  className="object-cover"
-                  priority
-                />
-
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-black/40" />
-
-                {/* Text */}
-                <h2 className="absolute bottom-12 left-4 text-secondary text-3xl font-bold">
-                  Latest News
-                </h2>
-
+              <div
+                key={item.id}
+                className="w-full h-64 md:h-96 rounded-lg shadow-lg 
+             bg-cover bg-center 
+             flex flex-col justify-end 
+             p-4 text-white"
+                style={{
+                  backgroundImage: `linear-gradient(
+      to top,
+      rgba(0,0,0,0.6),
+      rgba(0,0,0,0.2)
+    ), url(${item.image || "/placeholder.png"})`,
+                }}
+              >
+                <p className="text-h3 font-semibold">{item.title}</p>
                 <p
-                  className="absolute bottom-4 left-4 text-h3 text-primary"
+                  className="text-sm line-clamp-2 truncate"
                   dangerouslySetInnerHTML={{ __html: item.description }}
                 />
               </div>

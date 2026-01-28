@@ -12,26 +12,7 @@ interface TeamMember {
   image: string;
 }
 
-const teamMembers: TeamMember[] = [
-  {
-    name: "Shiv Raj Pant",
-    role: "Chairman",
-    image:
-      "https://img.freepik.com/free-photo/portrait-smiling-charming-young-man-grey-t-shirt-standing-against-plain-background_23-2148213406.jpg?semt=ais_hybrid&w=740&q=80",
-  },
-  {
-    name: "Yashodhara Pant",
-    role: "Founder-Trustee",
-    image:
-      "https://img.freepik.com/free-photo/portrait-smiling-charming-young-man-grey-t-shirt-standing-against-plain-background_23-2148213406.jpg?semt=ais_hybrid&w=740&q=80",
-  },
-  {
-    name: "Yashrekha Pant",
-    role: "Founder-Trustee",
-    image:
-      "https://img.freepik.com/free-photo/portrait-smiling-charming-young-man-grey-t-shirt-standing-against-plain-background_23-2148213406.jpg?semt=ais_hybrid&w=740&q=80",
-  },
-];
+
 
 
 const OurTeamComponent: React.FC = () => {
@@ -42,10 +23,10 @@ const OurTeamComponent: React.FC = () => {
   useEffect(() => {
     const fetchOurTeam = () => {
       axiosInstance
-        .get("/teacher/")
+        .get("/teacher")
         .then(res => {
           const data = res.data.data;
-          setOurTeam(res.data.data);
+          setOurTeam(res.data.teachers);
           setDirector(
             data.filter(
               (item: TeacherData) => item.teacher_role == "DIRECTOR",

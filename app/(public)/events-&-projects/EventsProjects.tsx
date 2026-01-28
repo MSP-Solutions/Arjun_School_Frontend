@@ -14,15 +14,8 @@ import "swiper/css/pagination";
 import { Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-
 const EventsProjects: React.FC = () => {
- 
- const {
-    eventsData,
-    selectedEvent,
-    setSelectedEvent,
-    loading,
-  } = useEvents();
+  const { eventsData, selectedEvent, setSelectedEvent, loading } = useEvents();
 
   return (
     <>
@@ -98,6 +91,10 @@ const EventsProjects: React.FC = () => {
                       </span>{" "}
                       {event.address}
                     </p>
+                    <span
+                      className="text-gray-600 line-clamp-2 truncate"
+                      dangerouslySetInnerHTML={{ __html: event.description }}
+                    />
                   </div>
                 </div>
 

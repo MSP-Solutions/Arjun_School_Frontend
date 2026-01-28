@@ -6,8 +6,14 @@ import { useForm, SubmitHandler, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useDropzone } from "react-dropzone";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { toast } from "react-hot-toast";
 import { axiosMultipartInstance } from "@/utils/axiosinstance";
@@ -19,12 +25,7 @@ import { TextEditor } from "@/components/sheared/TextEditor";
 const aboutSchema = z.object({
   title: z.string().min(3, "Title must be at least 3 characters"),
   description: z.string().min(10, "Description must be at least 10 characters"),
-  imageUrl: z
-    .any()
-    .refine(
-      file => file instanceof File || typeof file === "string",
-      "Image is required"
-    ),
+  imageUrl: z.any().optional(),
 });
 
 type AboutFormData = z.infer<typeof aboutSchema>;
@@ -43,9 +44,9 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
     setValue,
     reset,
     control,
+    watch,
     formState: { errors },
-    trigger, // trigger validation manually
-    getValues,
+    trigger,
   } = useForm<AboutFormData>({
     resolver: zodResolver(aboutSchema),
     defaultValues: editing || { title: "", description: "", imageUrl: "" },
@@ -53,13 +54,34 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
 
   const [loadingForm, setLoadingForm] = useState(false);
 
+  // ---------------- Title Handling ----------------
+  // store select value separately
+  const [selectValue, setSelectValue] = useState(
+    editing && !["About Us", "Our Vision", "Our Mission"].includes(editing.title)
+      ? "Other"
+      : editing?.title || "About Us"
+  );
+  const [customTitle, setCustomTitle] = useState(
+    editing && selectValue === "Other" ? editing.title : ""
+  );
+
+  const isOther = selectValue === "Other";
+
+  useEffect(() => {
+    if (isOther) {
+      setValue("title", customTitle);
+    } else {
+      setValue("title", selectValue);
+    }
+  }, [selectValue, customTitle, setValue, isOther]);
+
   // ---------------- Dropzone ----------------
   const onDrop = (acceptedFiles: File[]) => {
     if (acceptedFiles.length > 0) {
       const file = acceptedFiles[0];
       setValue("imageUrl", file, { shouldValidate: true });
       setImagePreview(URL.createObjectURL(file));
-      trigger("imageUrl"); // trigger validation immediately
+      trigger("imageUrl");
     }
   };
 
@@ -71,11 +93,7 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
 
   // ---------------- Submit ----------------
   const onSubmit: SubmitHandler<AboutFormData> = async data => {
-    // EXTRA check to prevent submit if image is not selected
-    if (
-      !data.imageUrl ||
-      (data.imageUrl instanceof File === false && !imagePreview)
-    ) {
+    if (!data.imageUrl && !imagePreview) {
       toast.dismiss();
       toast.error("Please select an image before submitting.");
       return;
@@ -105,10 +123,7 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
         toast.dismiss();
         toast.success("About Us updated successfully!");
       } else {
-        const res = await axiosMultipartInstance.post(
-          "/admin/about-us/",
-          formData
-        );
+        const res = await axiosMultipartInstance.post("/admin/about-us/", formData);
         savedItem = res.data ?? {
           id: Date.now(),
           title: data.title,
@@ -135,14 +150,36 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 mt-2">
-      {/* Title */}
-      <div>
-        <Input
-          {...register("title")}
-          placeholder="Title"
-          required
+      {/* Title Select using Shadcn */}
+      <div className="w-full">
+        <Select
+        
+          value={selectValue}
+          onValueChange={val => setSelectValue(val)}
           disabled={loadingForm}
-        />
+        >
+          <SelectTrigger className="w-full">
+            <SelectValue placeholder="Select Title" />
+          </SelectTrigger>
+          <SelectContent className="w-full">
+            <SelectItem value="About Us">About Us</SelectItem>
+            <SelectItem value="Our Vision">Our Vision</SelectItem>
+            <SelectItem value="Our Mission">Our Mission</SelectItem>
+            <SelectItem value="Other">Other</SelectItem>
+          </SelectContent>
+        </Select>
+
+        {/* Custom title input for "Other" */}
+        {isOther && (
+          <Input
+            placeholder="Enter custom title"
+            value={customTitle}
+            onChange={e => setCustomTitle(e.target.value)}
+            disabled={loadingForm}
+            className="mt-2"
+          />
+        )}
+
         {errors.title && (
           <p className="text-red-500 text-sm mt-1">{errors.title.message}</p>
         )}
@@ -157,21 +194,12 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
             <TextEditor
               value={field.value}
               onChange={field.onChange}
-              placeholder="Enter cost..."
+              placeholder="Enter description..."
             />
           )}
         />
-        {/* <Textarea
-          disabled={loadingForm}
-          {...register("description")}
-          placeholder="Description"
-          rows={4}
-          required
-        /> */}
         {errors.description && (
-          <p className="text-red-500 text-sm mt-1">
-            {errors.description.message}
-          </p>
+          <p className="text-red-500 text-sm mt-1">{errors.description.message}</p>
         )}
       </div>
 
@@ -180,37 +208,24 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
         {...getRootProps()}
         className={`border-2 border-dashed rounded p-6 text-center cursor-pointer transition-colors duration-200
           ${isDragActive ? "border-blue-500 bg-blue-50" : ""}
-          ${
-            errors.imageUrl
-              ? "border-red-500 bg-red-50"
-              : !isDragActive
-              ? "border-gray-300"
-              : ""
-          }
+          ${errors.imageUrl ? "border-red-500 bg-red-50" : !isDragActive ? "border-gray-300" : ""}
         `}
       >
         <input disabled={loadingForm} {...getInputProps()} />
         {isDragActive
           ? "Drop the image here..."
           : imagePreview
-          ? "Image selected"
-          : "Drag & drop an image here or click to select"}
+            ? "Image selected (or keep existing)"
+            : "Drag & drop an image here or click to select"}
       </div>
       {errors.imageUrl && (
-        <p className="text-red-500 text-sm mt-1">
-          {errors.imageUrl.message?.toString()}
-        </p>
+        <p className="text-red-500 text-sm mt-1">{errors.imageUrl.message?.toString()}</p>
       )}
 
       {/* Image Preview */}
       {imagePreview && (
         <div className="w-full h-48 relative mt-2 rounded overflow-hidden">
-          <Image
-            src={imagePreview}
-            alt="Preview"
-            fill
-            className="object-cover"
-          />
+          <Image src={imagePreview} alt="Preview" fill className="object-cover" />
         </div>
       )}
 
@@ -219,7 +234,7 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
         <Button
           type="submit"
           className="bg-primary hover:bg-primary/90 flex items-center gap-1 justify-center"
-          disabled={loadingForm} // disable while loading
+          disabled={loadingForm}
         >
           {loadingForm ? (
             <span className="flex items-center gap-1">

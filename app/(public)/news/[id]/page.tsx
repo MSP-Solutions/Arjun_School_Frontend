@@ -69,8 +69,10 @@ const NewsDetailsPage = () => {
       </div>
 
       <h1 className="text-h2 md:text-4xl font-bold text-gray-900 mb-4 text-primary">
-        {news.title}
+        {news.title}{" "}
+        <span className="sm:text-xl text-sm"> ({news.publishDate})</span>
       </h1>
+      <h1 className=" md:text-4xl font-bold text-gray-900 mb-4 text-primary"></h1>
 
       <div className="prose prose-gray max-w-none">
         <p

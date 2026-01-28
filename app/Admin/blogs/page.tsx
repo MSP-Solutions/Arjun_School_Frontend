@@ -6,7 +6,7 @@ import {
   DialogContent,
   DialogFooter,
   DialogHeader,
-  DialogTitle
+  DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import {
@@ -51,13 +51,7 @@ const blogSchema = z.object({
     .refine(date => !!date, { message: "Project date is required" }),
   author: z.string().min(2, "Author is required"),
   content: z.string().min(10, "Content must be at least 10 characters"),
-  imageUrl: z
-    .instanceof(File) // required single file
-    .refine(file => file.size <= 10_000_000, "File size must be less than 10MB") // max 10MB
-    .refine(
-      file => ["image/jpeg", "image/png"].includes(file.type),
-      "Only JPG/PNG images are allowed",
-    ),
+  imageUrl: z.any().optional(),
 });
 
 type BlogFormValues = z.infer<typeof blogSchema>;
@@ -70,6 +64,7 @@ const AdminBlogPage: React.FC = () => {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [loadingForm, setLoadingForm] = useState(false);
+  const [imageError, setImageError] = useState<string | null>(null);
 
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [selectedDeleteId, setSelectedDeleteId] = useState<number | null>(null);
@@ -104,7 +99,7 @@ const AdminBlogPage: React.FC = () => {
         const data: PageResponse = res.data;
         setBlogs(data.blogs || []);
         setTotalPages(data.totalPages || 0);
-        setTotalBlogsCount(data.totalItems || 0);
+        setTotalBlogsCount(data.totalElements || 0);
       })
       .catch(err => {
         console.error(err);
@@ -121,8 +116,24 @@ const AdminBlogPage: React.FC = () => {
   /* ---------------- IMAGE DROP ---------------- */
   const onDrop = (files: File[]) => {
     if (!files.length) return;
-    setValue("imageUrl", files[0]);
-    setImagePreview(URL.createObjectURL(files[0]));
+
+    const file = files[0];
+
+    // Validate file type
+    if (!["image/jpeg", "image/png"].includes(file.type)) {
+      setImageError("Only JPG/PNG images are allowed");
+      return;
+    }
+
+    // Validate file size (10MB max)
+    if (file.size > 10_000_000) {
+      setImageError("File size must be less than 10MB");
+      return;
+    }
+
+    setValue("imageUrl", file); // RHF state
+    setImagePreview(URL.createObjectURL(file));
+    setImageError(null); // clear error
   };
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -142,6 +153,7 @@ const AdminBlogPage: React.FC = () => {
     });
     setEditing(null);
     setImagePreview(null);
+    setImageError(null);
     setIsModalOpen(true);
   };
 
@@ -149,16 +161,23 @@ const AdminBlogPage: React.FC = () => {
     setEditing(blog);
     reset({
       title: blog.title,
-      publishDate: undefined,
+      publishDate: blog.publishDate ? new Date(blog.publishDate) : undefined,
       author: blog.author,
       content: blog.description,
       imageUrl: undefined,
     });
     setImagePreview(blog.image);
+    setImageError(null);
     setIsModalOpen(true);
   };
 
   const onSubmit: SubmitHandler<BlogFormValues> = data => {
+    // Require image only in add mode
+    if (!data.imageUrl && !editing) {
+      setImageError("Image is required");
+      return;
+    }
+
     setLoadingForm(true);
     const formData = new FormData();
     formData.append("title", data.title);
@@ -168,6 +187,7 @@ const AdminBlogPage: React.FC = () => {
     if (data.imageUrl instanceof File) {
       formData.append("image", data.imageUrl);
     }
+
     const request = editing
       ? axiosMultipartInstance.post(`/admin/blog/${editing.id}`, formData)
       : axiosMultipartInstance.post("/admin/blog/", formData);
@@ -179,6 +199,7 @@ const AdminBlogPage: React.FC = () => {
         setIsModalOpen(false);
         setEditing(null);
         setImagePreview(null);
+        setImageError(null);
         setLoadingForm(false);
       });
   };
@@ -407,8 +428,13 @@ const AdminBlogPage: React.FC = () => {
               render={({ field }) => (
                 <Popover>
                   <PopoverTrigger asChild>
-                    <Button variant="outline" className="w-full justify-start text-gray-500 font-normal">
-                      {field.value ? format(field.value, "PPP") : "Pick a publish date"}
+                    <Button
+                      variant="outline"
+                      className="w-full justify-start text-gray-500 font-normal"
+                    >
+                      {field.value
+                        ? format(field.value, "PPP")
+                        : "Pick a publish date"}
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent>
@@ -451,19 +477,19 @@ const AdminBlogPage: React.FC = () => {
 
             <div
               {...getRootProps()}
-              className={`border-2 border-dashed rounded p-6 text-center cursor-pointer ${
-                isDragActive ? "border-blue-500 bg-blue-50" : "border-gray-300"
-              }`}
+              className={`border-2 border-dashed rounded p-6 text-center cursor-pointer
+    ${isDragActive ? "border-blue-500 bg-blue-50" : "border-gray-300"}
+    ${imageError ? "border-red-500 bg-red-50" : ""}
+  `}
             >
               <input {...getInputProps()} />
               {isDragActive
-                ? "Drop the image here..."
-                : "Drag & drop an image or click to select"}
+                ? "Drop image here..."
+                : imagePreview
+                  ? "Image selected"
+                  : "Drag & drop image or click"}
             </div>
-
-            <p className="text-red-500 text-sm -mt-4">
-              {errors.imageUrl && (errors.imageUrl as FieldError).message}
-            </p>
+            <p className="text-red-500 text-sm -mt-2">{imageError}</p>
 
             {imagePreview && (
               <div className="w-full h-48 relative mt-2 rounded overflow-hidden">
@@ -499,7 +525,12 @@ const AdminBlogPage: React.FC = () => {
                   </span>
                 )}
               </Button>
-              <Button variant="outline" onClick={() => setIsModalOpen(false)}>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setIsModalOpen(false);
+                }}
+              >
                 Cancel
               </Button>
             </DialogFooter>
@@ -556,7 +587,9 @@ const AdminBlogPage: React.FC = () => {
                 <p className="text-sm text-gray-500">Title: {viewItem.title}</p>
               )}
               {viewItem.publishDate && (
-                <p className="text-sm text-gray-500">Publish Date: {viewItem.publishDate}</p>
+                <p className="text-sm text-gray-500">
+                  Publish Date: {viewItem.publishDate}
+                </p>
               )}
               <p
                 className="text-gray-600 mb-4 flex-1 "

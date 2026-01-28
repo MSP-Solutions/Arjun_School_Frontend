@@ -41,12 +41,13 @@ const alumniSchema = z.object({
   name: z.string().min(2, "Name is required"),
   batch: z.string().min(2, "Batch is required"),
   workingAs: z.string().min(2, "Working As is required"),
-  image: z
-    .any()
-    .refine(
-      file => file instanceof File || typeof file === "string",
-      "Image is required",
-    ),
+  image: z.any().optional(),
+  // image: z
+  //   .any()
+  //   .refine(
+  //     file => file instanceof File || typeof file === "string",
+  //     "Image is required",
+  //   ),
 });
 
 type AlumniFormData = z.infer<typeof alumniSchema>;
@@ -160,74 +161,73 @@ const AdminAlumniPage: React.FC = () => {
   };
 
   const onSubmit: SubmitHandler<AlumniFormData> = async data => {
-    if (!data.image || !(data.image instanceof File)) {
-      setImageError("Please select an image.");
-      return;
-    }
+  // If adding, image is required
+  if (!editing && !data.image) {
+    setImageError("Please select an image.");
+    return;
+  }
 
-    try {
-      // ------------------ EDIT ------------------
-      setLoadingForm(true);
-      if (editing) {
-        if (data.image instanceof File) {
-          // If new file uploaded, use FormData
-          const formData = new FormData();
-          formData.append("name", data.name);
-          formData.append("batch", data.batch);
-          formData.append("workingAs", data.workingAs);
-          formData.append("image", data.image);
+  // If editing, image is optional if existing preview exists
+  if (editing && !data.image && !imagePreview) {
+    setImageError("Please select an image.");
+    return;
+  }
 
-          await axiosMultipartInstance.post(
-            `/admin/alumni/${editing.id}`,
-            formData,
-          );
-        } else {
-          // If no new file, just send JSON
-          const updated: AlumniData = {
-            ...editing,
-            ...data,
-            image: editing.image,
-          };
-          await axiosAuthInstance.post(`/admin/alumni/${editing.id}`, updated);
-        }
+  setLoadingForm(true);
+  try {
+    if (editing) {
+      // ---------------- Edit ----------------
+      const formData = new FormData();
+      formData.append("name", data.name);
+      formData.append("batch", data.batch);
+      formData.append("workingAs", data.workingAs);
 
-        setAlumniList(prev =>
-          prev.map(a => (a.id === editing.id ? { ...a, ...data } : a)),
-        );
-      }
-      // ------------------ ADD ------------------
-      else {
-        const formData = new FormData();
-        formData.append("name", data.name);
-        formData.append("batch", data.batch);
-        formData.append("workingAs", data.workingAs);
-        if (data.image instanceof File) formData.append("image", data.image);
-
-        await axiosMultipartInstance.post("/admin/alumni", formData);
-        fetchAlumni(0); // Refresh the list
+      if (data.image instanceof File) {
+        formData.append("image", data.image);
       }
 
-      setIsModalOpen(false);
-      reset({ name: "", batch: "", workingAs: "", image: "" });
-      setEditing(null);
-      setImagePreview(null);
-    } catch (err) {
-      console.error("Failed to save alumni:", err);
-    } finally {
-      setLoadingForm(false);
-    }
-  };
+      await axiosMultipartInstance.post(`/admin/alumni/${editing.id}`, formData);
 
-  // // ---------------- Delete ----------------
-  // const handleDelete = async (id: number) => {
-  //   if (!confirm("Are you sure you want to delete this alumni?")) return;
-  //   try {
-  //     await axiosAuthInstance.delete(`/admin/alumni/${id}`);
-  //     setAlumniList(prev => prev.filter(a => a.id !== id));
-  //   } catch (err) {
-  //     console.error(err);
-  //   }
-  // };
+      setAlumniList(prev =>
+        prev.map(a =>
+          a.id === editing.id
+            ? {
+                ...a,
+                name: data.name,
+                batch: data.batch,
+                workingAs: data.workingAs,
+                image: data.image instanceof File ? imagePreview : a.image,
+              }
+            : a
+        )
+      );
+    } else {
+      // ---------------- Add ----------------
+      const formData = new FormData();
+      formData.append("name", data.name);
+      formData.append("batch", data.batch);
+      formData.append("workingAs", data.workingAs);
+      if (data.image instanceof File) formData.append("image", data.image);
+
+      await axiosMultipartInstance.post("/admin/alumni", formData);
+      fetchAlumni(0);
+    }
+
+    setIsModalOpen(false);
+    reset({ name: "", batch: "", workingAs: "", image: "" });
+    setEditing(null);
+    setImagePreview(null);
+    setImageError(null);
+  } catch (err) {
+    console.error("Failed to save alumni:", err);
+    toast.error("Failed to save alumni!");
+  } finally {
+    setLoadingForm(false);
+  }
+};
+
+
+
 
   /* ---------------- DELETE ---------------- */
   const confirmDelete = (id: number) => {
@@ -321,69 +321,14 @@ const AdminAlumniPage: React.FC = () => {
                     <Image
                       src={alumni.image ?? "/placeholder.png"}
                       alt={alumni.name.slice(0, 1) ?? "Alumni Image"}
-                      width={50}
-                      height={50}
-                      className="rounded-full text-[18px] text-center object-cover bg-gray-100"
+                      width={60}
+                      height={90}
+                      className="rounded-full text-[18px] text-center object-contain bg-gray-100 max-h-12"
                     />
                   </TableCell>
                   <TableCell>{alumni.name}</TableCell>
                   <TableCell>{alumni.batch}</TableCell>
                   <TableCell>{alumni.workingAs}</TableCell>
-                  <TableCell className="text-center flex justify-center space-x-2">
-                    {/* View */}
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <Button
-                          size="sm"
-                          variant="outline" // outline for border
-                          className="p-2 hover:bg-blue-100 hover:text-blue-600"
-                          onClick={() => {
-                            setViewItem(alumni);
-                            setViewDialogOpen(true);
-                          }}
-                        >
-                          <Eye className="h-4 w-4" />
-                        </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-2">
-                        View
-                      </PopoverContent>
-                    </Popover>
-
-                    {/* Edit */}
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="p-2 hover:bg-yellow-100 hover:text-yellow-600"
-                          onClick={() => openEditModal(alumni)}
-                        >
-                          <Pencil className="h-4 w-4" />
-                        </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-2">
-                        Edit
-                      </PopoverContent>
-                    </Popover>
-
-                    {/* Delete */}
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="p-2 border-red-500 text-red-500 hover:bg-red-100 hover:text-red-600"
-                          onClick={() => confirmDelete(alumni.id)}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-2">
-                        Delete
-                      </PopoverContent>
-                    </Popover>
-                  </TableCell>
                   <TableCell className="text-center flex justify-center space-x-2">
                     {/* View */}
                     <Popover>

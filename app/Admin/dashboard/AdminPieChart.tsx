@@ -6,11 +6,12 @@ interface PieChartProps {
   totalTeacherData?: number;
   totalBlogsData?: number;
   totalAlumniData?: number;
+  totalEventData?: number;
   isAnimationActive?: boolean;
 }
 
 const RADIAN = Math.PI / 180;
-const COLORS = ['#0088FE', '#00C49F', '#FFBB28'];
+const COLORS = ['#0088FE', '#00C49F', '#FFBB28', "#7028ff"];
 
 const renderCustomizedLabel = ({
   cx,
@@ -46,12 +47,14 @@ export default function PieChartWithCustomizedLabel({
   totalTeacherData,
   totalBlogsData,
   totalAlumniData,
+  totalEventData,
   isAnimationActive = true,
 }: PieChartProps) {
   const data = [
     { name: 'Teachers', value: totalTeacherData ?? 0 },
     { name: 'Blogs', value: totalBlogsData ?? 0 },
     { name: 'Alumni', value: totalAlumniData ?? 0 },
+    { name: 'Events', value: totalEventData ?? 0 },
   ];
 
   return (

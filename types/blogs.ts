@@ -11,5 +11,5 @@ export interface BlogData {
 export interface PageResponse {
   blogs: BlogData[];
   totalPages: number;
-  totalItems: number;
+  totalElements: number;
 }

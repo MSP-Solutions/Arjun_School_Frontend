@@ -46,8 +46,8 @@ const eventSchema = z.object({
     .date()
     .refine(date => !!date, { message: "Project date is required" }),
   address: z.string().min(3, "Address is required"),
-  description: z.string().min(3, "Address is required"),
-  files: z.array(z.instanceof(File)).min(1, "At least one file is required"),
+  description: z.string().min(3, "Description is required"),
+  files: z.array(z.instanceof(File)).optional(),
 });
 
 type EventFormValues = z.infer<typeof eventSchema>;
@@ -58,6 +58,7 @@ const AdminEventsPage = () => {
   const [editing, setEditing] = useState<EventData | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [filePreview, setFilePreview] = useState<string[]>([]);
+  const [imageError, setImageError] = useState<string | null>(null);
 
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [selectedDeleteId, setSelectedDeleteId] = useState<number | null>(null);
@@ -96,7 +97,7 @@ const AdminEventsPage = () => {
       .then(res => {
         setEvents(res.data.events ?? []);
         setTotalPages(res.data.totalPages ?? 0);
-        setTotalEventsCount(res?.data?.totalItems ?? 0);
+        setTotalEventsCount(res?.data?.totalElements ?? 0);
       })
       .catch(() => {
         toast.error("Failed to fetch events");
@@ -110,6 +111,12 @@ const AdminEventsPage = () => {
 
   /* ---------------- DROPZONE ---------------- */
   const onDrop = (acceptedFiles: File[]) => {
+    if (!acceptedFiles || acceptedFiles.length === 0) {
+      setImageError("At least one image is required");
+      return;
+    }
+
+    setImageError(null); // ✅ clear error
     setValue("files", acceptedFiles, { shouldValidate: true });
     setFilePreview(acceptedFiles.map(file => URL.createObjectURL(file)));
   };
@@ -131,6 +138,7 @@ const AdminEventsPage = () => {
     });
     setEditing(null);
     setFilePreview([]);
+    setImageError(null); // reset
     setIsModalOpen(true);
   };
 
@@ -143,7 +151,8 @@ const AdminEventsPage = () => {
       files: [],
     });
     setEditing(item);
-    setFilePreview(item.files);
+    setFilePreview(item.files); // existing images
+    setImageError(null); // ✅ no error in edit
     setIsModalOpen(true);
   };
 
@@ -154,13 +163,29 @@ const AdminEventsPage = () => {
 
   /* ---------------- SUBMIT ---------------- */
   const onSubmit = (data: EventFormValues) => {
+    //  ADD MODE: image required
+    if (!editing && (!data.files || data.files.length === 0)) {
+      setImageError("At least one image is required");
+      return;
+    }
+
+    //  EDIT MODE:
+    // if no new files AND old images exist → OK
+    if (editing && data.files?.length === 0 && filePreview.length === 0) {
+      setImageError("At least one image is required");
+      return;
+    }
+
+    setImageError(null);
     setLoadingForm(true);
+
     const formData = new FormData();
     formData.append("title", data.title);
     formData.append("description", data.description);
     formData.append("projectDate", format(data.projectDate, "yyyy-MM-dd"));
     formData.append("address", data.address);
-    data.files.forEach(file => formData.append("files", file));
+
+    data.files?.forEach(file => formData.append("files", file));
 
     const request = editing
       ? axiosMultipartInstance.post(`/admin/events/${editing.id}`, formData)
@@ -177,6 +202,7 @@ const AdminEventsPage = () => {
         setLoadingForm(false);
         setEditing(null);
         setFilePreview([]);
+        setImageError(null);
       });
   };
 
@@ -186,18 +212,6 @@ const AdminEventsPage = () => {
     setDeleteDialogOpen(true);
   };
 
-  // const handleDelete = (id: number) => {
-  //   axiosMultipartInstance
-  //     .delete(`/admin/events/${id}`)
-  //     .then(() => {
-  //       toast.success("Event deleted");
-  //       fetchEvents();
-  //     })
-  //     .catch(() => toast.error("Delete failed"))
-  //     .finally(() => {
-  //       setDeleteDialogOpen(false);
-  //     });
-  // };
   const handleDelete = () => {
     if (!selectedDeleteId) return;
     axiosMultipartInstance
@@ -430,11 +444,12 @@ const AdminEventsPage = () => {
             <Controller
               control={control}
               name="description"
+              rules={{ required: "Description is required" }}
               render={({ field }) => (
                 <TextEditor
                   value={field.value}
                   onChange={field.onChange}
-                  placeholder="Enter cost..."
+                  placeholder="Enter Description..."
                 />
               )}
             />
@@ -480,11 +495,21 @@ const AdminEventsPage = () => {
             {/* FILE DROPZONE */}
             <div
               {...getRootProps()}
-              className={`border-2 border-dashed p-6 text-center cursor-pointer
-                ${errors.files ? "border-red-500" : "border-gray-300"}`}
+              className={`border-2 border-dashed rounded p-6 text-center cursor-pointer transition-colors duration-200
+                ${isDragActive ? "border-blue-500 bg-blue-50" : ""}
+                ${
+                  imageError
+                    ? "border-red-500 bg-red-50"
+                    : !isDragActive
+                      ? "border-gray-300"
+                      : ""
+                }
+              `}
             >
               <input {...getInputProps()} />
-              {isDragActive ? "Drop files..." : "Upload files"}
+              {isDragActive
+                ? "Drop the image here..."
+                : "Drag & drop an image or click to select"}
             </div>
             {errors.files && (
               <p className="text-red-500">{errors.files.message}</p>
@@ -529,9 +554,6 @@ const AdminEventsPage = () => {
                     Save
                   </span>
                 )}
-              </Button>
-              <Button variant="outline" onClick={() => setIsModalOpen(false)}>
-                Cancel
               </Button>
 
               <Button

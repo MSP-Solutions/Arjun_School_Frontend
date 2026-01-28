@@ -9,7 +9,7 @@ export interface EventData {
 }
 
 export interface EventResponse {
-  totalItems: number;
+  totalElements: number;
   totalPages: number;
   currentPage: number;
   events: EventData[];

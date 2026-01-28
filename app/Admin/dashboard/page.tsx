@@ -30,6 +30,7 @@ export default function DashboardPage() {
     };
     fetchData();
   }, []);
+  console.log("this is total events", dashboardData?.summary?.totalEvents);
   return (
     <div className="min-h-screen bg-gray-100 p-6">
       {/* Header */}
@@ -153,10 +154,10 @@ export default function DashboardPage() {
           </ul>
         </div>
 
-        {/* Chart Placeholder */}
+        {/* Chart Placeholder kkkkkkkk*/}
         <div className="bg-white shadow-md rounded-xl p-6 ">
           <h2 className="text-xl font-semibold text-gray-800 mb-4 text-primary">
-            Distribution of Teachers, Blogs, and Alumni
+            Distribution of Teachers, Blogs, Alumni and Events
           </h2>
           <div className="w-full h-64 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400">
             {loading ? (
@@ -166,23 +167,30 @@ export default function DashboardPage() {
                 totalTeacherData={dashboardData?.summary?.totalTeachers}
                 totalBlogsData={dashboardData?.summary?.totalBlogs}
                 totalAlumniData={dashboardData?.summary?.totalAlumni}
+                totalEventData={dashboardData?.summary?.totalEvents}
               />
             )}
           </div>
           <div className="mt-4 space-y-1">
             <h3 className="text-xl font-semibold text-gray-800 ">Summary</h3>
-            <p>
-              Total Teachers:{" "}
-              <span className="bg-[#0088FE] w-4 h-4 rounded-full inline-block mr-2"></span>
-            </p>
-            <p>
-              Total Alumni:{" "}
-              <span className="bg-[#FFBB28] w-4 h-4 rounded-full inline-block mr-2"></span>
-            </p>
-            <p>
-              Total Blogs:{" "}
-              <span className="bg-[#00C49F] w-4 h-4 rounded-full inline-block mr-2"></span>
-            </p>
+            <div className="grid grid-cols-2 ">
+              <p>
+                Total Teachers:{" "}
+                <span className="bg-[#0088FE] w-4 h-4 rounded-full inline-block mr-2"></span>
+              </p>
+              <p>
+                Total Alumni:{" "}
+                <span className="bg-[#FFBB28] w-4 h-4 rounded-full inline-block mr-2"></span>
+              </p>
+              <p>
+                Total Blogs:{" "}
+                <span className="bg-[#00C49F] w-4 h-4 rounded-full inline-block mr-2"></span>
+              </p>
+              <p>
+                Total Events:{" "}
+                <span className="bg-[#7028ff] w-4 h-4 rounded-full inline-block mr-2"></span>
+              </p>
+            </div>
           </div>
         </div>
       </div>

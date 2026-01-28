@@ -8,7 +8,7 @@ export interface TeacherData {
 }
 
 export interface PageResponse {
-  data: TeacherData[];
+  teachers: TeacherData[];
   totalPages: number;
   totalElements: number;
 }
