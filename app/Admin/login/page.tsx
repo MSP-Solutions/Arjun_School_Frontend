@@ -23,7 +23,8 @@ const Page = () => {
       .then(res => {
         setUserCookie(res.data);
         toast.success("Login successful");
-        router.push("Admin/dashboard");
+        window.location.reload();
+        router.push("/Admin/dashboard");
         setLoading(false);
       })
       .catch(() => {
