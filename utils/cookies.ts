@@ -52,7 +52,7 @@ export async function setUserCookie(data: UserTokenData) {
 
   cookieStore.set("school-DBMTJLFB", JSON.stringify(data), {
     path: "/",
-    maxAge: 2 * 60 * 60, // 2 hours
+    maxAge: 8 * 60 * 60, // 2 hours
     httpOnly: true,
     secure: isProduction,
     sameSite: isProduction ? "strict" : "lax",
