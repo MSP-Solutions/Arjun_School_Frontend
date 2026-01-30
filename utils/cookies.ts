@@ -56,7 +56,9 @@ export async function setUserCookie(data: UserTokenData) {
     httpOnly: true,
     secure: false,
     // secure: isProduction,
-    sameSite: isProduction ? "strict" : "lax",
+    // sameSite: isProduction ? "strict" : "lax",
+    sameSite: "lax", // use 'lax' for non-HTTPS or cross-site requests
+    // domain: optional, usually not needed for single domain
   });
 }
 
