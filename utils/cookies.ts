@@ -54,11 +54,8 @@ export async function setUserCookie(data: UserTokenData) {
     path: "/",
     maxAge: 8 * 60 * 60, // 2 hours
     httpOnly: true,
-    secure: false,
-    // secure: isProduction,
-    // sameSite: isProduction ? "strict" : "lax",
-    sameSite: "lax", // use 'lax' for non-HTTPS or cross-site requests
-    // domain: optional, usually not needed for single domain
+    secure: isProduction,
+    sameSite: isProduction ? "strict" : "lax",
   });
 }
 

@@ -4,7 +4,7 @@ const nextConfig = {
     domains: [
       "oxfordlearning.com",
       "img.freepik.com",
-      "encryptclsed-tbn0.gstatic.com",
+      "encrypted-tbn0.gstatic.com",
       "i.pinimg.com",
       "www.lrischool.edu.np",
       "plus.unsplash.com",
