@@ -27,7 +27,7 @@ const NewsComponent = () => {
       pageNo === 0 ? setLoading(true) : setLoadingMore(true);
 
       const res = await axiosInstance.get(
-        `/blog/?keyword=${search}&page=${pageNo}&size=${PAGE_SIZE}`,
+        `/blog?keyword=${search}&page=${pageNo}&size=${PAGE_SIZE}`,
       );
 
       const blogs = res.data.blogs || [];

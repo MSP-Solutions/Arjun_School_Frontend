@@ -96,7 +96,7 @@ const AdminAboutPage: React.FC = () => {
     axiosMultipartInstance
       .get("/about-us/")
       .then(res => {
-        setAboutList(res.data);
+        setAboutList(res?.data);
         setLoading(false);
       })
       .catch(err => {
@@ -121,7 +121,7 @@ const AdminAboutPage: React.FC = () => {
         ) : aboutList.length === 0 ? (
           <p>No About Us entries found.</p>
         ) : (
-          aboutList.map(item => (
+          aboutList?.map(item => (
             <div
               key={item.id}
               className="bg-white rounded-xl shadow-md overflow-hidden flex flex-col cursor-pointer"
@@ -133,17 +133,17 @@ const AdminAboutPage: React.FC = () => {
               <div className="relative h-48 w-full">
                 <Image
                   src={
-                    typeof item.image === "string"
-                      ? item.image
+                    typeof item?.image === "string"
+                      ? item?.image
                       : "/placeholder.png"
                   }
-                  alt={item.title ?? "about image"}
+                  alt={item?.title ?? "about image"}
                   fill
                   className="object-cover"
                 />
               </div>
               <div className="p-4 flex-1 flex flex-col">
-                <h3 className="text-lg font-bold mb-2">{item.title}</h3>
+                <h3 className="text-lg font-bold mb-2">{item?.title}</h3>
                 <p
                   className="text-gray-600 mb-4 flex-1 line-clamp-2"
                   dangerouslySetInnerHTML={{
@@ -193,7 +193,7 @@ const AdminAboutPage: React.FC = () => {
             onSuccess={(item: AboutData) => {
               if (editing) {
                 setAboutList(prev =>
-                  prev.map(i => (i.id === item.id ? item : i)),
+                  prev?.map(i => (i?.id === item?.id ? item : i)),
                 );
               } else {
                 setAboutList(prev => [item, ...prev]);
@@ -243,17 +243,17 @@ const AdminAboutPage: React.FC = () => {
               <div className="relative w-full h-64 rounded overflow-hidden">
                 <Image
                   src={
-                    typeof viewItem.image === "string"
-                      ? viewItem.image
+                    typeof viewItem?.image === "string"
+                      ? viewItem?.image
                       : "/placeholder.png"
                   }
-                  alt={viewItem.title ?? "about image"}
+                  alt={viewItem?.title ?? "about image"}
                   fill
                   className="object-cover"
                 />
               </div>
-              {viewItem.title && (
-                <p className="text-sm text-gray-500">Title: {viewItem.title}</p>
+              {viewItem?.title && (
+                <p className="text-sm text-gray-500">Title: {viewItem?.title}</p>
               )}
               <p
                 className="text-gray-600 mb-4 flex-1 "
