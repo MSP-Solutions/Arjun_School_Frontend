@@ -25,7 +25,7 @@ const EventsPage: React.FC = () => {
   useEffect(() => {
     const fetchEvents = () => {
       axiosInstance
-        .get("/events/")
+        .get("/events")
         .then(res => {
           setEventsData(res?.data?.events);
           setLoading(false);

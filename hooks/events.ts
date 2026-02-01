@@ -14,7 +14,7 @@ const useEvents = () => {
     const fetchEvents = async () => {
       try {
         setLoading(true);
-        const res = await axiosInstance.get("/events/");
+        const res = await axiosInstance.get("/events");
         setEventsData(res?.data?.events || []);
       } catch (err) {
         console.log(err);

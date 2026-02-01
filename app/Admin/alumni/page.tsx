@@ -119,7 +119,7 @@ const AdminAlumniPage: React.FC = () => {
   const fetchAlumni = async (pageNumber: number) => {
     try {
       const res = await axiosMultipartInstance.get<AlumniResponse>(
-        `/alumni/?page=${pageNumber}&size=${size}&name=`,
+        `/alumni?page=${pageNumber}&size=${size}&name=`,
       );
       setAlumniList(res.data.alumni);
       setPage(res.data.page);

@@ -93,7 +93,7 @@ const AdminEventsPage = () => {
   /* ---------------- FETCH ---------------- */
   const fetchEvents = () => {
     axiosMultipartInstance
-      .get<EventResponse>(`/events/?page=${page}&size=${size}&search=${search}`)
+      .get<EventResponse>(`/events?page=${page}&size=${size}&search=${search}`)
       .then(res => {
         setEvents(res.data.events ?? []);
         setTotalPages(res.data.totalPages ?? 0);

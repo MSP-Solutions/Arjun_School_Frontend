@@ -9,7 +9,7 @@ export const useContactInfo = () => {
 
   useEffect(() => {
     axiosInstance
-      .get("/contact/")
+      .get("/contact")
       .then(res => {
         setData(res.data[0]);
       })
