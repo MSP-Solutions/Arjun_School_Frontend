@@ -92,7 +92,7 @@ const EventsProjects: React.FC = () => {
                       {event.address}
                     </p>
                     <span
-                      className="text-gray-600 line-clamp-2 truncate"
+                      className="text-gray-600 line-clamp-2  wrap-break-word"
                       dangerouslySetInnerHTML={{ __html: event.description }}
                     />
                   </div>

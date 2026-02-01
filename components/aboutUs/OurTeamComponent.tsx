@@ -25,7 +25,7 @@ const OurTeamComponent: React.FC = () => {
       axiosInstance
         .get("/teacher")
         .then(res => {
-          const data = res.data.data;
+          const data = res.data.teachers;
           setOurTeam(res.data.teachers);
           setDirector(
             data.filter(

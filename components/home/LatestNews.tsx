@@ -3,11 +3,22 @@ import Image from "next/image";
 import Container from "../sheared/Container";
 import useNews from "@/hooks/news";
 import { Skeleton } from "../ui/skeleton";
+import { Button } from "../ui/button";
+import { useRouter } from "next/navigation";
 
 const LatestNews = () => {
   const { loading, latestOne, latestThreeAfterOne } = useNews();
+  const router = useRouter();
   return (
     <Container>
+      <div className="text-center mb-8 flex items-center justify-between">
+        <h2 className="text-h2 font-bold text-primary border-b-2 border-primary sm:pb-2 pb-1">
+          Latest News
+        </h2>
+        <Button onClick={()=>router.push("/news")} className="sm:px-8 sm:py-4 hover:bg-primary/90 ">
+          View All News
+        </Button>
+      </div>
       <div className="grid md:grid-cols-2 grid-cols-1">
         {/* Hero Section */}
 
@@ -32,7 +43,7 @@ const LatestNews = () => {
               >
                 <p className="text-h3 font-semibold">{item.title}</p>
                 <p
-                  className="text-sm line-clamp-2 truncate"
+                  className="text-sm line-clamp-1 wrap-break-words truncate"
                   dangerouslySetInnerHTML={{ __html: item.description }}
                 />
               </div>

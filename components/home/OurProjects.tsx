@@ -11,6 +11,7 @@ import Container from "../sheared/Container";
 import { Button } from "../ui/button";
 import useEvents from "@/hooks/events";
 import { ProjectCardSkeleton } from "../Loading/user/ProjectLoading";
+import { useRouter } from "next/navigation";
 
 const OurProjects: React.FC = () => {
   const prevRef = useRef<HTMLDivElement | null>(null);
@@ -26,6 +27,8 @@ const OurProjects: React.FC = () => {
       swiperInstance.navigation.update();
     }
   }, [swiperInstance]);
+  
+  const router = useRouter();
 
   const { eventsData, selectedEvent, setSelectedEvent, loading } = useEvents();
 
@@ -35,7 +38,7 @@ const OurProjects: React.FC = () => {
         <h2 className="text-h2 font-bold text-primary border-b-2 border-primary sm:pb-2 pb-1">
           Our Projects
         </h2>
-        <Button className="sm:px-8 sm:py-4 hover:bg-primary/90 ">
+        <Button onClick={()=> router.push("/events-&-projects") } className="sm:px-8 sm:py-4 hover:bg-primary/90 ">
           View All Projects
         </Button>
       </div>
@@ -77,7 +80,7 @@ const OurProjects: React.FC = () => {
                 >
                   <p className="text-h3 font-semibold">{project.title}</p>
                   <p
-                    className="text-sm line-clap-2 truncate"
+                    className="text-sm line-clamp-2 wrap-break-word "
                     dangerouslySetInnerHTML={{ __html: project.description }}
                   />
                 </div>

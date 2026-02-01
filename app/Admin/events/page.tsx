@@ -308,7 +308,7 @@ const AdminEventsPage = () => {
                   <TableCell className="">{e.title}</TableCell>
                   <TableCell className="max-w-[100px] truncate line-clamp-1">
                     <p
-                      className=" mb-4 flex-1 line-clamp-1 truncate"
+                      className=" mb-4 flex-1  truncate"
                       dangerouslySetInnerHTML={{
                         __html: e.description,
                       }}
