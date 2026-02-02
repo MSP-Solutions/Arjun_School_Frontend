@@ -112,7 +112,7 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
 
       if (editing?.id) {
         const res = await axiosMultipartInstance.post(
-          `/admin/api/about/${editing.id}`,
+          `/api/about/${editing.id}`,
           formData,
         );
         savedItem = res.data ?? {
@@ -125,7 +125,7 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
         toast.success("About Us updated successfully!");
       } else {
         const res = await axiosMultipartInstance.post(
-          "/admin/api/about/",
+          "/api/about/",
           formData,
         );
         savedItem = res.data ?? {

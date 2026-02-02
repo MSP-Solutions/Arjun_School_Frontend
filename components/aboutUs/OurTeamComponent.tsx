@@ -23,7 +23,7 @@ const OurTeamComponent: React.FC = () => {
   useEffect(() => {
     const fetchOurTeam = () => {
       axiosMultipartInstance
-        .get("/teacher")
+        .get("/api/teacher")
         .then(res => {
           const data = res.data.teachers;
           setOurTeam(res.data.teachers);

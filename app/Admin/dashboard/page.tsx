@@ -15,7 +15,7 @@ export default function DashboardPage() {
   useEffect(() => {
     const fetchData = () => {
       axiosAuthInstance
-        .get("/admin/api/dashboard")
+        .get("/api/admin/dashboard")
         .then(res => {
           setLoading(false);
           setDashboardData(res.data);

@@ -90,7 +90,7 @@ const AdminTeacherPage = () => {
   /* ---------------- FETCH TEACHERS ---------------- */
   const fetchTeachers = () => {
     axiosMultipartInstance
-      .get<PageResponse>(`/teacher?name=${search}&page=${page}&size=${size}`)
+      .get<PageResponse>(`/api/teacher?name=${search}&page=${page}&size=${size}`)
       .then(res => {
         setLoading(false);
         const data = res.data;
@@ -183,8 +183,8 @@ const AdminTeacherPage = () => {
     formData.append("image", data.imageUrl);
 
     const request = editing
-      ? axiosMultipartInstance.post(`/admin/teacher/${editing.id}`, formData)
-      : axiosMultipartInstance.post("/admin/teacher/", formData);
+      ? axiosMultipartInstance.post(`/api/admin/teacher/${editing.id}`, formData)
+      : axiosMultipartInstance.post("/api/admin/teacher/", formData);
 
     request
       .then(() => {
@@ -214,7 +214,7 @@ const AdminTeacherPage = () => {
   const handleDelete = () => {
     if (!selectedDeleteId) return;
     axiosMultipartInstance
-      .delete(`/admin/teacher/${selectedDeleteId}`)
+      .delete(`/api/admin/teacher/${selectedDeleteId}`)
       .then(() => {
         fetchTeachers();
         toast.dismiss();

@@ -2,14 +2,14 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   // Only handle Admin routes
   if (pathname.startsWith("/Admin")) {
     const token = req.cookies.get("school-DBMTJLFB")?.value;
 
-    // ❌ No token
+    // No token
     if (!token) {
       // Allow login page
       if (pathname === "/Admin/login") {
@@ -22,7 +22,7 @@ export function middleware(req: NextRequest) {
       );
     }
 
-    // ✅ Token exists
+    // Token exists
     if (token) {
       // Prevent going back to login
       if (pathname === "/Admin/login") {

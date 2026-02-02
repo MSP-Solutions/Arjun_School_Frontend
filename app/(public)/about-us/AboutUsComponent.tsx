@@ -22,6 +22,9 @@ const AboutUsComponent: React.FC = () => {
         .catch(err => {
           console.log(err);
           setLoading(false);
+        })
+        .finally(() => {
+          setLoading(false);
         });
     fetchData();
   }, []);
@@ -57,7 +60,7 @@ const AboutUsComponent: React.FC = () => {
           ) : data && data.length > 0 ? (
             [...data]
               .sort((a, b) =>
-                a.title === "About Us" ? -1 : b.title === "About Us" ? 1 : 0
+                a.title === "About Us" ? -1 : b.title === "About Us" ? 1 : 0,
               )
               .map((about, index) => (
                 <div key={about.id}>
