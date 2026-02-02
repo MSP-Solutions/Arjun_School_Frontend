@@ -2,7 +2,6 @@ import { BlogData } from "@/types/blogs";
 import { axiosInstance } from "@/utils/axiosinstance";
 import { useEffect, useState } from "react";
 
-
 const useNews = () => {
   const [news, setNews] = useState<BlogData[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -11,7 +10,7 @@ const useNews = () => {
     try {
       setLoading(true);
 
-      const res = await axiosInstance.get("/blog/");
+      const res = await axiosInstance.get("/api/blog");
       const blogs: BlogData[] = res?.data?.blogs || [];
 
       setNews(blogs);

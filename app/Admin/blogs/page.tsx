@@ -94,7 +94,7 @@ const AdminBlogPage: React.FC = () => {
   /* ---------------- FETCH BLOGS ---------------- */
   const fetchBlogs = () => {
     axiosMultipartInstance
-      .get(`/blog?author=${search}&page=${page}&size=${size}`)
+      .get(`/api/blog?author=${search}&page=${page}&size=${size}`)
       .then(res => {
         const data: PageResponse = res.data;
         setBlogs(data.blogs || []);

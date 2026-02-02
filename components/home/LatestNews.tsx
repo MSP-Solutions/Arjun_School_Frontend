@@ -43,7 +43,7 @@ const LatestNews = () => {
               >
                 <p className="text-h3 font-semibold">{item.title}</p>
                 <p
-                  className="text-sm line-clamp-1 wrap-break-words truncate"
+                  className="text-sm line-clamp-2 wrap-break-words "
                   dangerouslySetInnerHTML={{ __html: item.description }}
                 />
               </div>
