@@ -1,8 +1,6 @@
-import React from "react";
 import type { Metadata } from "next";
-import AboutUsComponent from "./AboutUsComponent";
-import VisionMission from "../../../components/aboutUs/VisionMission";
 import OurTeamComponent from "../../../components/aboutUs/OurTeamComponent";
+import AboutUsComponent from "./AboutUsComponent";
 
 export const metadata: Metadata = {
   title: "About Us | Our School",

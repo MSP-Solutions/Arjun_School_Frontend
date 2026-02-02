@@ -1,7 +1,7 @@
 "use client";
 
 import { TeacherData } from "@/types/teacher";
-import { axiosInstance } from "@/utils/axiosinstance";
+import { axiosInstance, axiosMultipartInstance } from "@/utils/axiosinstance";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { FaInstagram, FaTwitter, FaFacebookF } from "react-icons/fa";
@@ -22,7 +22,7 @@ const OurTeamComponent: React.FC = () => {
   const [trustee, setTrustee] = useState<TeacherData[]>([])
   useEffect(() => {
     const fetchOurTeam = () => {
-      axiosInstance
+      axiosMultipartInstance
         .get("/teacher")
         .then(res => {
           const data = res.data.teachers;

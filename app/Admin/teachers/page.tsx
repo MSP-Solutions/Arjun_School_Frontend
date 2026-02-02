@@ -149,7 +149,7 @@ const AdminTeacherPage = () => {
     });
     setEditing(null);
     setImagePreview(null);
-     setImageError(null)
+    setImageError(null);
     setIsModalOpen(true);
   };
 
@@ -163,7 +163,7 @@ const AdminTeacherPage = () => {
     });
     setEditing(item);
     setImagePreview(item.image as string);
-     setImageError(null)
+    setImageError(null);
     setIsModalOpen(true);
   };
 

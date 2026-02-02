@@ -14,7 +14,7 @@ const AboutUsComponent: React.FC = () => {
   useEffect(() => {
     const fetchData = () =>
       axiosInstance
-        .get("/about/")
+        .get("/about-us/")
         .then(res => {
           setData(res.data);
           setLoading(false);
