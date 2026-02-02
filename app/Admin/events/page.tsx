@@ -34,7 +34,7 @@ import {
 } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
 import toast from "react-hot-toast";
-import { axiosMultipartInstance } from "@/utils/axiosinstance";
+import { axiosInstance, axiosMultipartInstance } from "@/utils/axiosinstance";
 import { EventData, EventResponse } from "@/types/events";
 import { TextEditor } from "@/components/sheared/TextEditor";
 import { Eye, Pencil, Save, Search, Trash2 } from "lucide-react";
@@ -92,8 +92,10 @@ const AdminEventsPage = () => {
 
   /* ---------------- FETCH ---------------- */
   const fetchEvents = () => {
-    axiosMultipartInstance
-      .get<EventResponse>(`/events?page=${page}&size=${size}&search=${search}`)
+    axiosInstance
+      .get<EventResponse>(
+        `/api/events?page=${page}&size=${size}&search=${search}`,
+      )
       .then(res => {
         setEvents(res.data.events ?? []);
         setTotalPages(res.data.totalPages ?? 0);
@@ -188,8 +190,8 @@ const AdminEventsPage = () => {
     data.files?.forEach(file => formData.append("files", file));
 
     const request = editing
-      ? axiosMultipartInstance.post(`/admin/events/${editing.id}`, formData)
-      : axiosMultipartInstance.post("/admin/events/", formData);
+      ? axiosMultipartInstance.post(`/api/admin/events/${editing.id}`, formData)
+      : axiosMultipartInstance.post("/api/admin/events/", formData);
 
     request
       .then(() => {
@@ -215,7 +217,7 @@ const AdminEventsPage = () => {
   const handleDelete = () => {
     if (!selectedDeleteId) return;
     axiosMultipartInstance
-      .delete(`/admin/events/${selectedDeleteId}`)
+      .delete(`/api/admin/events/${selectedDeleteId}`)
       .then(() => {
         fetchEvents();
         toast.dismiss();

@@ -104,8 +104,8 @@ const Page: React.FC = () => {
     }
 
     const request = editing
-      ? axiosMultipartInstance.post(`/admin/api/notice/${editing.id}`, formData)
-      : axiosMultipartInstance.post("/admin/api/notice", formData);
+      ? axiosMultipartInstance.post(`/api/admin/notice/${editing.id}`, formData)
+      : axiosMultipartInstance.post("/api/admin/api/notice", formData);
 
     request
       .then(res => {

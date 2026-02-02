@@ -119,7 +119,7 @@ const AdminAlumniPage: React.FC = () => {
   const fetchAlumni = async (pageNumber: number) => {
     try {
       const res = await axiosMultipartInstance.get<AlumniResponse>(
-        `/alumni?page=${pageNumber}&size=${size}&name=`,
+        `/api/alumni?page=${pageNumber}&size=${size}&name=`,
       );
       setAlumniList(res.data.alumni);
       setPage(res.data.page);
@@ -186,7 +186,7 @@ const AdminAlumniPage: React.FC = () => {
         formData.append("image", data.image);
       }
 
-      await axiosMultipartInstance.post(`/admin/alumni/${editing.id}`, formData);
+      await axiosMultipartInstance.post(`/api/admin/alumni/${editing.id}`, formData);
 
       setAlumniList(prev =>
         prev.map(a =>
@@ -209,7 +209,7 @@ const AdminAlumniPage: React.FC = () => {
       formData.append("workingAs", data.workingAs);
       if (data.image instanceof File) formData.append("image", data.image);
 
-      await axiosMultipartInstance.post("/admin/alumni", formData);
+      await axiosMultipartInstance.post("/api/admin/alumni", formData);
       fetchAlumni(0);
     }
 
@@ -238,7 +238,7 @@ const AdminAlumniPage: React.FC = () => {
   const handleDelete = () => {
     if (!selectedDeleteId) return;
     axiosMultipartInstance
-      .delete(`/admin/alumni/${selectedDeleteId}`)
+      .delete(`/api/admin/alumni/${selectedDeleteId}`)
       .then(() => {
         setAlumniList(prev => prev.filter(a => a.id !== selectedDeleteId));
         toast.dismiss();

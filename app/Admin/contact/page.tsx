@@ -65,7 +65,7 @@ const AdminContactPage: React.FC = () => {
   /* ---------------- FETCH CONTACTS ---------------- */
   const fetchContacts = () => {
     axiosInstance
-      .get("/contact")
+      .get("/api/contact")
       .then(res => {
         setContacts(res.data);
         setLoading(false);
@@ -103,7 +103,7 @@ const AdminContactPage: React.FC = () => {
     setLoadingForm(true);
     if (editing) {
       axiosAuthInstance
-        .post(`/admin/contact/${editing.id}`, data)
+        .post(`/api/admin/contact/${editing.id}`, data)
         .then(() => {
           fetchContacts();
           toast.dismiss();
@@ -121,7 +121,7 @@ const AdminContactPage: React.FC = () => {
         });
     } else {
       axiosAuthInstance
-        .post("/admin/contact", data)
+        .post("/api/admin/contact", data)
         .then(() => {
           fetchContacts();
           toast.dismiss();
@@ -148,7 +148,7 @@ const AdminContactPage: React.FC = () => {
   const handleDelete = () => {
     if (!selectedDeleteId) return;
     axiosAuthInstance
-      .delete(`/admin/contact/${selectedDeleteId}`)
+      .delete(`/api/admin/contact/${selectedDeleteId}`)
       .then(() => fetchContacts())
       .catch(err => console.error(err))
       .finally(() => setDeleteDialogOpen(false));

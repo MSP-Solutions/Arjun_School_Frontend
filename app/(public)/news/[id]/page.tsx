@@ -16,7 +16,7 @@ const NewsDetailsPage = () => {
 
     const fetchNewsDetails = async () => {
       try {
-        const res = await axiosInstance.get(`/blog/${id}`);
+        const res = await axiosInstance.get(`/api/blog/${id}`);
         setNews(res.data);
       } catch (error) {
         console.log(error);

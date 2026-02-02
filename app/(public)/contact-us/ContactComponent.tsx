@@ -26,7 +26,7 @@ const ContactComponent: React.FC = () => {
     useEffect(() => {
       const fetchData = () => {
         axiosInstance
-          .get("/contact")
+          .get("/api/contact")
           .then(res => {
             setData(res.data[0]);
             console.log(res.data[0])

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { EventData } from "@/types/events";
-import { axiosInstance } from "@/utils/axiosinstance";
+import { axiosInstance, axiosMultipartInstance } from "@/utils/axiosinstance";
 
 
 
@@ -14,7 +14,7 @@ const useEvents = () => {
     const fetchEvents = async () => {
       try {
         setLoading(true);
-        const res = await axiosInstance.get("/events");
+        const res = await axiosInstance.get("/api/events");
         setEventsData(res?.data?.events || []);
       } catch (err) {
         console.log(err);

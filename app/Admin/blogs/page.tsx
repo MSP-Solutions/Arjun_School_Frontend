@@ -94,7 +94,7 @@ const AdminBlogPage: React.FC = () => {
   /* ---------------- FETCH BLOGS ---------------- */
   const fetchBlogs = () => {
     axiosMultipartInstance
-      .get(`/blog?author=${search}&page=${page}&size=${size}`)
+      .get(`/api/blog?author=${search}&page=${page}&size=${size}`)
       .then(res => {
         const data: PageResponse = res.data;
         setBlogs(data.blogs || []);
@@ -189,8 +189,8 @@ const AdminBlogPage: React.FC = () => {
     }
 
     const request = editing
-      ? axiosMultipartInstance.post(`/admin/blog/${editing.id}`, formData)
-      : axiosMultipartInstance.post("/admin/blog/", formData);
+      ? axiosMultipartInstance.post(`/api/admin/blog/${editing.id}`, formData)
+      : axiosMultipartInstance.post("/api/admin/blog/", formData);
 
     request
       .then(() => fetchBlogs())
@@ -213,7 +213,7 @@ const AdminBlogPage: React.FC = () => {
   const handleDelete = () => {
     if (!selectedDeleteId) return;
     axiosMultipartInstance
-      .delete(`/admin/blog/${selectedDeleteId}`)
+      .delete(`/api/admin/blog/${selectedDeleteId}`)
       .then(() => {
         fetchBlogs();
         toast.dismiss();

@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import AddEditAboutus from "./AddEditAboutus";
-import { axiosMultipartInstance } from "@/utils/axiosinstance";
+import { axiosInstance, axiosMultipartInstance } from "@/utils/axiosinstance";
 import AdminAboutLoading from "@/components/Loading/admin/AdminAboutLoading";
 import toast from "react-hot-toast";
 import { AboutData } from "@/types/about";
@@ -76,7 +76,7 @@ const AdminAboutPage: React.FC = () => {
     if (selectedDeleteId === null) return;
 
     axiosMultipartInstance
-      .delete(`/api/about/${selectedDeleteId}`)
+      .delete(`/api/admin/about/${selectedDeleteId}`)
       .then(() => {
         setAboutList(prev => prev.filter(item => item.id !== selectedDeleteId));
         setSelectedDeleteId(null);
@@ -93,8 +93,8 @@ const AdminAboutPage: React.FC = () => {
 
   // Fetch About Us list
   useEffect(() => {
-    axiosMultipartInstance
-      .get("/about/")
+    axiosInstance
+      .get("/api/about")
       .then(res => {
         setAboutList(res?.data);
         setLoading(false);
@@ -253,7 +253,9 @@ const AdminAboutPage: React.FC = () => {
                 />
               </div>
               {viewItem?.title && (
-                <p className="text-sm text-gray-500">Title: {viewItem?.title}</p>
+                <p className="text-sm text-gray-500">
+                  Title: {viewItem?.title}
+                </p>
               )}
               <p
                 className="text-gray-600 mb-4 flex-1 "
