@@ -76,7 +76,7 @@ const AdminAboutPage: React.FC = () => {
     if (selectedDeleteId === null) return;
 
     axiosMultipartInstance
-      .delete(`/admin/about/${selectedDeleteId}`)
+      .delete(`/admin/api/about/${selectedDeleteId}`)
       .then(() => {
         setAboutList(prev => prev.filter(item => item.id !== selectedDeleteId));
         setSelectedDeleteId(null);

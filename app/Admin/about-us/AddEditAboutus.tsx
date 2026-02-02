@@ -57,12 +57,13 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
   // ---------------- Title Handling ----------------
   // store select value separately
   const [selectValue, setSelectValue] = useState(
-    editing && !["About Us", "Our Vision", "Our Mission"].includes(editing.title)
+    editing &&
+      !["About Us", "Our Vision", "Our Mission"].includes(editing.title)
       ? "Other"
-      : editing?.title || "About Us"
+      : editing?.title || "About Us",
   );
   const [customTitle, setCustomTitle] = useState(
-    editing && selectValue === "Other" ? editing.title : ""
+    editing && selectValue === "Other" ? editing.title : "",
   );
 
   const isOther = selectValue === "Other";
@@ -111,8 +112,8 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
 
       if (editing?.id) {
         const res = await axiosMultipartInstance.post(
-          `/admin/about/${editing.id}`,
-          formData
+          `/admin/api/about/${editing.id}`,
+          formData,
         );
         savedItem = res.data ?? {
           id: editing.id,
@@ -123,7 +124,10 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
         toast.dismiss();
         toast.success("About Us updated successfully!");
       } else {
-        const res = await axiosMultipartInstance.post("/admin/about/", formData);
+        const res = await axiosMultipartInstance.post(
+          "/admin/api/about/",
+          formData,
+        );
         savedItem = res.data ?? {
           id: Date.now(),
           title: data.title,
@@ -153,7 +157,6 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
       {/* Title Select using Shadcn */}
       <div className="w-full">
         <Select
-        
           value={selectValue}
           onValueChange={val => setSelectValue(val)}
           disabled={loadingForm}
@@ -199,7 +202,9 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
           )}
         />
         {errors.description && (
-          <p className="text-red-500 text-sm mt-1">{errors.description.message}</p>
+          <p className="text-red-500 text-sm mt-1">
+            {errors.description.message}
+          </p>
         )}
       </div>
 
@@ -219,13 +224,20 @@ const AddEditAboutus: React.FC<AddEditAboutusProps> = ({
             : "Drag & drop an image here or click to select"}
       </div>
       {errors.imageUrl && (
-        <p className="text-red-500 text-sm mt-1">{errors.imageUrl.message?.toString()}</p>
+        <p className="text-red-500 text-sm mt-1">
+          {errors.imageUrl.message?.toString()}
+        </p>
       )}
 
       {/* Image Preview */}
       {imagePreview && (
         <div className="w-full h-48 relative mt-2 rounded overflow-hidden">
-          <Image src={imagePreview} alt="Preview" fill className="object-cover" />
+          <Image
+            src={imagePreview}
+            alt="Preview"
+            fill
+            className="object-cover"
+          />
         </div>
       )}
 
