@@ -50,7 +50,7 @@ const Page: React.FC = () => {
   /* ---------------- FETCH ---------------- */
   useEffect(() => {
     axiosMultipartInstance
-      .get("/notice")
+      .get("/api/notice")
       .then(res => setNotices(res.data))
       .catch(console.error)
       .finally(() => setLoading(false));
@@ -104,8 +104,8 @@ const Page: React.FC = () => {
     }
 
     const request = editing
-      ? axiosMultipartInstance.post(`/admin/notice/${editing.id}`, formData)
-      : axiosMultipartInstance.post("/admin/notice", formData);
+      ? axiosMultipartInstance.post(`/admin/api/notice/${editing.id}`, formData)
+      : axiosMultipartInstance.post("/admin/api/notice", formData);
 
     request
       .then(res => {
@@ -136,7 +136,7 @@ const Page: React.FC = () => {
     if (!selectedDeleteId) return;
 
     axiosMultipartInstance
-      .delete(`/notice/${selectedDeleteId}`)
+      .delete(`/admin/api/notice/${selectedDeleteId}`)
       .then(() => {
         setNotices(prev => prev.filter(n => n.id !== selectedDeleteId));
       })

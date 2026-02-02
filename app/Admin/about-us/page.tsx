@@ -76,7 +76,7 @@ const AdminAboutPage: React.FC = () => {
     if (selectedDeleteId === null) return;
 
     axiosMultipartInstance
-      .delete(`/admin/about-us/${selectedDeleteId}`)
+      .delete(`/admin/about/${selectedDeleteId}`)
       .then(() => {
         setAboutList(prev => prev.filter(item => item.id !== selectedDeleteId));
         setSelectedDeleteId(null);
@@ -94,7 +94,7 @@ const AdminAboutPage: React.FC = () => {
   // Fetch About Us list
   useEffect(() => {
     axiosMultipartInstance
-      .get("/about-us/")
+      .get("/about/")
       .then(res => {
         setAboutList(res?.data);
         setLoading(false);

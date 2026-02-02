@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { ContactData } from "@/types/constact";
-import { axiosAuthInstance } from "@/utils/axiosinstance"; // Use your axios instance
+import { axiosAuthInstance, axiosInstance } from "@/utils/axiosinstance"; // Use your axios instance
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Phone, Save } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -64,8 +64,8 @@ const AdminContactPage: React.FC = () => {
 
   /* ---------------- FETCH CONTACTS ---------------- */
   const fetchContacts = () => {
-    axiosAuthInstance
-      .get("/contact/")
+    axiosInstance
+      .get("/contact")
       .then(res => {
         setContacts(res.data);
         setLoading(false);

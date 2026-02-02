@@ -17,7 +17,7 @@ const PopUpBanner: React.FC = () => {
 
   useEffect(() => {
     axiosInstance
-      .get("/notice")
+      .get("/api/notice")
       .then(res => {
         // Take ONLY the first item
         if (Array.isArray(res.data) && res.data.length > 0) {
