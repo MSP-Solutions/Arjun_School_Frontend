@@ -48,27 +48,27 @@ export async function getUserFromCookies(): Promise<UserDetails | null> {
  */
 export async function setUserCookie(data: UserTokenData) {
   const cookieStore = await cookies();
-  const isProduction = process.env.NODE_ENV === "production";
-
-  cookieStore.set("school-DBMTJLFB", JSON.stringify(data), {
-    path: "/",
-    maxAge: 8 * 60 * 60, // 2 hours
-    httpOnly: true,
-    secure: isProduction,
-    sameSite: isProduction ? "strict" : "lax",
-  });
-
-  // for the https with the checked
-  //  const isHttps =
-  //   process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://") ?? false;
+  // const isProduction = process.env.NODE_ENV === "production";
 
   // cookieStore.set("school-DBMTJLFB", JSON.stringify(data), {
   //   path: "/",
-  //   maxAge: 8 * 60 * 60, // 8 hours
+  //   maxAge: 8 * 60 * 60, // 2 hours
   //   httpOnly: true,
-  //   secure: isHttps,      // ONLY true if HTTPS
-  //   sameSite: "lax",      // MUST be lax for HTTP
+  //   secure: isProduction,
+  //   sameSite: isProduction ? "strict" : "lax",
   // });
+
+  // for the https with the checked
+   const isHttps =
+    process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://") ?? false;
+
+  cookieStore.set("school-DBMTJLFB", JSON.stringify(data), {
+    path: "/",
+    maxAge: 8 * 60 * 60, // 8 hours
+    httpOnly: true,
+    secure: isHttps,      // ONLY true if HTTPS
+    sameSite: "lax",      // MUST be lax for HTTP
+  });
 }
 
 /**
