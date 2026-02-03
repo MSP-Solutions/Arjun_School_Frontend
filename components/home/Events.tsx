@@ -20,11 +20,11 @@ import { useRouter } from "next/navigation";
 const EventsPage: React.FC = () => {
   const [eventsData, setEventsData] = useState<EventData[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const router = useRouter()
+  const router = useRouter();
 
   useEffect(() => {
     const fetchEvents = () => {
-      axiosM
+      axiosInstance
         .get("/api/events")
         .then(res => {
           setEventsData(res?.data?.events);
@@ -46,7 +46,7 @@ const EventsPage: React.FC = () => {
           </h1>
           <button
             className="bg-primary hover:bg-primary/90 text-white rounded-full py-2 sm:px-8 px-4 text-sm cursor-pointer"
-            onClick={() =>router.push("/events-&-projects")}
+            onClick={() => router.push("/events-&-projects")}
           >
             View All
           </button>
