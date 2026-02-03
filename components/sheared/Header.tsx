@@ -17,7 +17,7 @@ const Header = () => {
   }, []);
 
   return (
-    <header className="relative">
+    <header className="relative ">
       {/* TopBar only when not sticky */}
       {!isSticky && <TopBar />}
 
@@ -25,7 +25,7 @@ const Header = () => {
       <div
         className={`
           transition-all duration-300 ease-in-out
-          bg-primary z-50 px-2
+          bg-white z-50 px-2
 
           ${
             isSticky

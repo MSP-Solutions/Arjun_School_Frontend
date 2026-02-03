@@ -15,6 +15,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { SubmitHandler, useForm } from "react-hook-form";
+import toast from "react-hot-toast";
 
 /* ---------------- TYPES ---------------- */
 
@@ -105,7 +106,7 @@ const Page: React.FC = () => {
 
     const request = editing
       ? axiosMultipartInstance.post(`/api/admin/notice/${editing.id}`, formData)
-      : axiosMultipartInstance.post("/api/admin/api/notice", formData);
+      : axiosMultipartInstance.post("/api/admin/notice", formData);
 
     request
       .then(res => {
@@ -113,8 +114,12 @@ const Page: React.FC = () => {
           setNotices(prev =>
             prev.map(item => (item.id === editing.id ? res.data : item)),
           );
+          toast.success("Notice edit successfully!");
+          toast.dismiss();
         } else {
           setNotices(prev => [...prev, res.data]);
+          toast.dismiss();
+          toast.success("Notice added successfully!");
         }
 
         setIsModalOpen(false);
@@ -122,7 +127,10 @@ const Page: React.FC = () => {
         setEditing(null);
         setImagePreview(null);
       })
-      .catch(console.error)
+      .catch(err => {
+        console.log(err);
+        toast.error(`${editing ? "Failed to update" : "Failed to create"}`);
+      })
       .finally(() => setLoadingForm(false));
   };
 
@@ -136,11 +144,15 @@ const Page: React.FC = () => {
     if (!selectedDeleteId) return;
 
     axiosMultipartInstance
-      .delete(`/admin/api/notice/${selectedDeleteId}`)
+      .delete(`/api/admin/notice/${selectedDeleteId}`)
       .then(() => {
         setNotices(prev => prev.filter(n => n.id !== selectedDeleteId));
+        toast.success("Deleted successfully!");
       })
-      .catch(console.error)
+      .catch(err => {
+        toast.error("Failed to delete!");
+        console.log(err);
+      })
       .finally(() => {
         setDeleteDialogOpen(false);
         setSelectedDeleteId(null);

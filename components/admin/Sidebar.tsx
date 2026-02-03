@@ -35,6 +35,11 @@ const menuItems = [
     icon: Bell,
   },
   {
+    name: "Banner",
+    href: "/Admin/banner",
+    icon: Bell,
+  },
+  {
     name: "Teacher",
     href: "/Admin/teachers",
     icon: Users,

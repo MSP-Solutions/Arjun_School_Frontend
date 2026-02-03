@@ -16,26 +16,24 @@ import {
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useContactInfo } from "@/hooks/useContactInfo";
 import { MenuIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import * as React from "react";
 import { AiFillTikTok, AiOutlineFacebook } from "react-icons/ai";
-import { CiTwitter } from "react-icons/ci";
 import { FaInstagram } from "react-icons/fa";
-import { FiYoutube } from "react-icons/fi";
 
 export function NavigationBar() {
-  const [open,setOpen] = React.useState<boolean>(false)
+  const [open, setOpen] = React.useState<boolean>(false);
   const isMobile = useIsMobile();
 
   const pathname = usePathname();
 
   const isActive = (href: string) => pathname === href;
 
-  const route = useRouter()
+  const route = useRouter();
 
-  
-    const {data} = useContactInfo()
+  const { data } = useContactInfo();
 
   if (isMobile) {
     return (
@@ -49,14 +47,15 @@ export function NavigationBar() {
               <MenuIcon className="h-6 w-6" />
             </Button>
           </SheetTrigger>
-          <Button onClick={()=> route.push("/contact-us")} className="flex md:hidden" variant={"secondary"}>
+          <Button
+            onClick={() => route.push("/contact-us")}
+            className="flex md:hidden"
+            variant={"secondary"}
+          >
             Contact Us
           </Button>
         </div>
-        <SheetContent
-          side="left"
-          className="w-[300px]  px-4 overflow-y-scroll"
-        >
+        <SheetContent side="left" className="w-[300px]  px-4 overflow-y-scroll">
           <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
           <nav className="flex flex-col space-y-2 mt-8 ">
             <Link
@@ -66,7 +65,7 @@ export function NavigationBar() {
                   ? "bg-orange-500 text-white"
                   : "hover:bg-orange-500 hover:text-white"
               }`}
-              onClick={()=> setOpen(false)}
+              onClick={() => setOpen(false)}
             >
               Home
             </Link>
@@ -78,23 +77,23 @@ export function NavigationBar() {
                   ? "bg-orange-500 text-white"
                   : "hover:bg-orange-500 hover:text-white"
               }`}
-               onClick={()=> setOpen(false)}
+              onClick={() => setOpen(false)}
             >
               About Us
             </Link>
             <hr />
             <Link
-              href="/academics"
+              href="/alumni"
               className={` text-sm  px-2  py-2  rounded-sm hover:underline  font-semibold ${
-                isActive("/academics")
+                isActive("/alumni")
                   ? "bg-orange-500 text-white"
                   : "hover:bg-orange-500 hover:text-white"
               }`}
-               onClick={()=> setOpen(false)}
+              onClick={() => setOpen(false)}
             >
-              Academics
+              Alumni
             </Link>
-          
+
             <hr />
             <Link
               href="/facilities"
@@ -103,7 +102,7 @@ export function NavigationBar() {
                   ? "bg-orange-500 text-white"
                   : "hover:bg-orange-500 hover:text-white"
               }`}
-               onClick={()=> setOpen(false)}
+              onClick={() => setOpen(false)}
             >
               Facilities
             </Link>
@@ -135,42 +134,23 @@ export function NavigationBar() {
                   ? "bg-orange-500 text-white"
                   : "hover:bg-orange-500 hover:text-white"
               }`}
-               onClick={()=> setOpen(false)}
+              onClick={() => setOpen(false)}
             >
               News
             </Link>
             <hr />
-            <Link
+            {/* <Link
               href="/events-&-projects"
               className={` text-sm  px-2  py-2  rounded-sm hover:underline  font-semibold ${
                 isActive("/events-&-projects")
                   ? "bg-orange-500 text-white"
                   : "hover:bg-orange-500 hover:text-white"
               }`}
-               onClick={()=> setOpen(false)}
+              onClick={() => setOpen(false)}
             >
               Events & Projects
-            </Link>
-            {/* <Accordion type="single" collapsible className="w-full">
-              <AccordionItem value="events">
-                <AccordionTrigger className="text-sm font-medium">
-                  Events & Projects
-                </AccordionTrigger>
-                <AccordionContent>
-                  <div className="flex flex-col space-y-2 pl-4">
-                    {eventsAndProjectsItems.map(item => (
-                      <Link
-                        key={item.label}
-                        href={item.href}
-                        className="text-sm"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion> */}
+            </Link> */}
+            
             <hr />
             <Link
               href="/collaboration"
@@ -179,139 +159,171 @@ export function NavigationBar() {
                   ? "bg-orange-500 text-white"
                   : "hover:bg-orange-500 hover:text-white"
               }`}
-               onClick={()=> setOpen(false)}
+              onClick={() => setOpen(false)}
             >
               Collaboration
             </Link>
             <hr />
           </nav>
           <div className=" items-center gap-4 flex px-2">
-        <Link
-          href={`${data?.facebookLink}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:text-blue-600 transition"
-        >
-          <AiOutlineFacebook size={20} />
-        </Link>
+            <Link
+              href={`${data?.facebookLink}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-blue-600 transition"
+            >
+              <AiOutlineFacebook size={20} />
+            </Link>
 
-        <Link
-          href={`${data?.instaLink}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:text-pink-600 transition"
-        >
-          <FaInstagram size={20} />
-        </Link>
+            <Link
+              href={`${data?.instaLink}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-pink-600 transition"
+            >
+              <FaInstagram size={20} />
+            </Link>
 
-        <Link
-          href={`${data?.tiktokLink}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:text-red-600 transition"
-        >
-          <AiFillTikTok size={20} />
-        </Link>
+            <Link
+              href={`${data?.tiktokLink}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-red-600 transition"
+            >
+              <AiFillTikTok size={20} />
+            </Link>
 
-        
-
-        <Button className="md:flex hidden" variant="secondary">
-          <Link href="/contact-us">Contact Us</Link>
-        </Button>
-      </div>
+            <Button className="md:flex hidden" variant="secondary">
+              <Link href="/contact-us">Contact Us</Link>
+            </Button>
+          </div>
         </SheetContent>
       </Sheet>
     );
   }
 
   return (
-    <NavigationMenu className="z-10" viewport={isMobile}>
-      <NavigationMenuList className="flex-wrap ">
-        <NavigationMenuItem className="">
-          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link
-              className={`  ${isActive("/") ? "bg-orange-500 text-white" : ""}`}
-              href="/"
+    <div className="flex justify-between items-center sm:pl-4">
+      <div >
+        <Image
+          src="/toplogo.png"
+          alt="School Logo"
+          width={50}
+          height={50}
+          className=""
+        />
+      </div>
+      <NavigationMenu className="z-10" viewport={isMobile}>
+        <NavigationMenuList className="flex-wrap ">
+          <NavigationMenuItem className="">
+            <NavigationMenuLink
+              asChild
+              className={navigationMenuTriggerStyle()}
             >
-              Home
-            </Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-        <NavigationMenuItem className="">
-          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link
-              className={`  ${
-                isActive("/about-us") ? "bg-orange-500 text-white" : ""
-              }`}
-              href="/about-us"
+              <Link
+                className={`  ${isActive("/") ? "bg-orange-500 text-white" : ""}`}
+                href="/"
+              >
+                Home
+              </Link>
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+          <NavigationMenuItem className="">
+            <NavigationMenuLink
+              asChild
+              className={navigationMenuTriggerStyle()}
             >
-              About Us
-            </Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-        <NavigationMenuItem className="">
-          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link
-              className={`  ${
-                isActive("/academics") ? "bg-orange-500 text-white" : ""
-              }`}
-              href="/academics"
+              <Link
+                className={`  ${
+                  isActive("/about-us") ? "bg-orange-500 text-white" : ""
+                }`}
+                href="/about-us"
+              >
+                About Us
+              </Link>
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+          <NavigationMenuItem className="">
+            <NavigationMenuLink
+              asChild
+              className={navigationMenuTriggerStyle()}
             >
-              Academics
-            </Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-        <NavigationMenuItem className="">
-          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link
-              className={`  ${
-                isActive("/facilities") ? "bg-orange-500 text-white" : ""
-              }`}
-              href="/facilities"
+              <Link
+                className={`  ${
+                  isActive("/alumni") ? "bg-orange-500 text-white" : ""
+                }`}
+                href="/alumni"
+              >
+                Alumni
+              </Link>
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+          <NavigationMenuItem className="">
+            <NavigationMenuLink
+              asChild
+              className={navigationMenuTriggerStyle()}
             >
-              Facilities
-            </Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
+              <Link
+                className={`  ${
+                  isActive("/facilities") ? "bg-orange-500 text-white" : ""
+                }`}
+                href="/facilities"
+              >
+                Facilities
+              </Link>
+            </NavigationMenuLink>
+          </NavigationMenuItem>
 
-        <NavigationMenuItem>
-          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link
-              className={`  ${
-                isActive("/news") ? "bg-orange-500 text-white" : ""
-              }`}
-              href="/news"
+          <NavigationMenuItem>
+            <NavigationMenuLink
+              asChild
+              className={navigationMenuTriggerStyle()}
             >
-              News
-            </Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-        <NavigationMenuItem className="">
-          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link
-              className={`  ${
-                isActive("/events-&-projects") ? "bg-orange-500 text-white" : ""
-              }`}
-              href="/events-&-projects"
+              <Link
+                className={`  ${
+                  isActive("/news") ? "bg-orange-500 text-white" : ""
+                }`}
+                href="/news"
+              >
+                News
+              </Link>
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+          {/* <NavigationMenuItem className="">
+            <NavigationMenuLink
+              asChild
+              className={navigationMenuTriggerStyle()}
             >
-              Events & Projects
-            </Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link
-              className={`  ${
-                isActive("/collaboration") ? "bg-orange-500 text-white" : ""
-              }`}
-              href="/collaboration"
+              <Link
+                className={`  ${
+                  isActive("/events-&-projects")
+                    ? "bg-orange-500 text-white"
+                    : ""
+                }`}
+                href="/events-&-projects"
+              >
+                Events & Projects
+              </Link>
+            </NavigationMenuLink>
+          </NavigationMenuItem> */}
+          <NavigationMenuItem>
+            <NavigationMenuLink
+              asChild
+              className={navigationMenuTriggerStyle()}
             >
-              Collaboration
-            </Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-      </NavigationMenuList>
-    </NavigationMenu>
+              <Link
+                className={`  ${
+                  isActive("/collaboration") ? "bg-orange-500 text-white" : ""
+                }`}
+                href="/collaboration"
+              >
+                Collaboration
+              </Link>
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+    </div>
   );
 }
 

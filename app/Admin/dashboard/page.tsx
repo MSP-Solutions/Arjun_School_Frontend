@@ -18,7 +18,8 @@ export default function DashboardPage() {
         .get("/api/admin/dashboard")
         .then(res => {
           setLoading(false);
-          setDashboardData(res.data);
+          setDashboardData(res.data.data);
+          console.log(res.data);
         })
         .catch(err => {
           setLoading(false);
@@ -30,7 +31,6 @@ export default function DashboardPage() {
     };
     fetchData();
   }, []);
-  console.log("this is total events", dashboardData?.summary?.totalEvents);
   return (
     <div className="min-h-screen bg-gray-100 p-6">
       {/* Header */}
@@ -154,7 +154,7 @@ export default function DashboardPage() {
           </ul>
         </div>
 
-        {/* Chart Placeholder kkkkkkkk*/}
+        {/* Chart Placeholder */}
         <div className="bg-white shadow-md rounded-xl p-6 ">
           <h2 className="text-xl font-semibold text-gray-800 mb-4 text-primary">
             Distribution of Teachers, Blogs, Alumni and Events

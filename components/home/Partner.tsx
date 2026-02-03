@@ -21,76 +21,76 @@ interface Partner {
 
 const partners: Partner[] = [
   {
-    name: "Nitu Shah Budathoki",
+    name: "collaboration name",
     title: "Parent, LRI School",
     quote:
       "Its a wonderful school. The students get different facilities in L.R.I school.",
     imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYv-qZFL7Svj6edQQ9FXORZnbsBb4080JFiQ&s",
+      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
   },
   {
     name: "Mrs. Yashodhara Pant",
-    title: "Founder Trustee",
+    title: "collaboration name",
     quote:
       "I am honored and privileged to use this platform to convey our commitment.",
     imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYv-qZFL7Svj6edQQ9FXORZnbsBb4080JFiQ&s",
+      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
   },
   {
-    name: "Badal Pradhan",
+    name: "collaboration name",
     title: "Principal",
     quote:
       "I would like to welcome one and all to LRI, an institution where education transcends.",
     imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYv-qZFL7Svj6edQQ9FXORZnbsBb4080JFiQ&s",
+      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
   },
   {
-    name: "Nitu Shah Budathoki",
+    name: "collaboration name",
+    title: "collaboration name",
+    quote:
+      "Its a wonderful school. The students get different facilities in L.R.I school.",
+    imageSrc:
+      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
+  },
+  {
+    name: "collaboration name",
+    title: "Founder Trustee",
+    quote:
+      "I am honored and privileged to use this platform to convey our commitment.",
+    imageSrc:
+      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
+  },
+  {
+    name: "collaboration name",
+    title: "Principal",
+    quote:
+      "I would like to welcome one and all to LRI, an institution where education transcends.",
+    imageSrc:
+      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
+  },
+  {
+    name: "collaboration name",
     title: "Parent, LRI School",
     quote:
       "Its a wonderful school. The students get different facilities in L.R.I school.",
     imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYv-qZFL7Svj6edQQ9FXORZnbsBb4080JFiQ&s",
+      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
   },
   {
-    name: "Mrs. Yashodhara Pant",
+    name: "collaboration name",
     title: "Founder Trustee",
     quote:
       "I am honored and privileged to use this platform to convey our commitment.",
     imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYv-qZFL7Svj6edQQ9FXORZnbsBb4080JFiQ&s",
+      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
   },
   {
-    name: "Badal Pradhan",
+    name: "collaboration name",
     title: "Principal",
     quote:
       "I would like to welcome one and all to LRI, an institution where education transcends.",
     imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYv-qZFL7Svj6edQQ9FXORZnbsBb4080JFiQ&s",
-  },
-  {
-    name: "Nitu Shah Budathoki",
-    title: "Parent, LRI School",
-    quote:
-      "Its a wonderful school. The students get different facilities in L.R.I school.",
-    imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYv-qZFL7Svj6edQQ9FXORZnbsBb4080JFiQ&s",
-  },
-  {
-    name: "Mrs. Yashodhara Pant",
-    title: "Founder Trustee",
-    quote:
-      "I am honored and privileged to use this platform to convey our commitment.",
-    imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYv-qZFL7Svj6edQQ9FXORZnbsBb4080JFiQ&s",
-  },
-  {
-    name: "Badal Pradhan",
-    title: "Principal",
-    quote:
-      "I would like to welcome one and all to LRI, an institution where education transcends.",
-    imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYv-qZFL7Svj6edQQ9FXORZnbsBb4080JFiQ&s",
+      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
   },
   // repeat as needed
 ];
@@ -101,11 +101,11 @@ const PartnerSection: React.FC = () => {
       <div className="py-12">
         {/* Header */}
         <div className="text-center mb-12">
-          <p className="text-sm text-secondary font-medium mb-2">
+          {/* <p className="text-sm text-secondary font-medium mb-2">
             OUR PARTNERS
-          </p>
+          </p> */}
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800">
-            International Collaboration
+             Our Collaboration
           </h2>
         </div>
 

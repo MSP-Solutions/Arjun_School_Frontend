@@ -10,7 +10,8 @@ const nextConfig = {
       "plus.unsplash.com",
       "media.gettyimages.com",
       "images.unsplash.com",
-      "res.cloudinary.com" // <- remove http://
+      "res.cloudinary.com", // <- remove http://
+      "media.istockphoto.com"
     ],
   },
 };

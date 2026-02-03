@@ -18,7 +18,7 @@ function NavigationMenu({
       data-slot="navigation-menu"
       data-viewport={viewport}
       className={cn(
-        "group/navigation-menu relative flex  flex-1 items-center justify-center bg-[#19466f] px-4 sm:py-4 text-sm font-medium text-white ",
+        "group/navigation-menu relative flex  flex-1 items-center justify-center bg-white px-4 sm:py-4 text-sm font-medium text-primary ",
         className
       )}
       {...props}

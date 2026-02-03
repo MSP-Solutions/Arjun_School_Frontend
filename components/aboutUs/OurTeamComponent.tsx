@@ -6,13 +6,6 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { FaInstagram, FaTwitter, FaFacebookF } from "react-icons/fa";
 
-interface TeamMember {
-  name: string;
-  role: string;
-  image: string;
-}
-
-
 
 
 const OurTeamComponent: React.FC = () => {

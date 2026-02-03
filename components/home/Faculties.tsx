@@ -1,53 +1,52 @@
-import React from "react";
-import { FlaskConical, Briefcase, Scale } from "lucide-react";
-import { Button } from "../ui/button";
-import Container from "../sheared/Container";
 import Image from "next/image";
+import Container from "../sheared/Container";
+import { Button } from "../ui/button";
 
 const FacultiesData = [
   {
     image:
-      "https://img.freepik.com/free-photo/portrait-male-engineer-working-field-engineers-day-celebration_23-2151615120.jpg?semt=ais_hybrid&w=740&q=80",
-    title: "+2 Science",
+      "/facilities/library.png",
+    title: "Library",
     description:
-      "Our +2 Science program offers a comprehensive curriculum that fosters critical thinking, practical skills, and a deep understanding of scientific principles to prepare students for higher education and careers in science and technology.",
+      "A well-stocked library with books, journals, and digital resources to support students’ learning and research.",
   },
   {
     image:
-      "https://img.freepik.com/free-photo/happy-business-people-working-office_53876-25021.jpg?size=626&ext=jpg&ga=GA1.2.2102338123.1697049600",
-    title: "+2 Management",
+      "/facilities/computerLab.png",
+    title: "Computer Lab",
     description:
-      "Our +2 Management program is designed to equip students with essential business knowledge, leadership skills, and practical experience, preparing them for successful careers in the dynamic field of management and entrepreneurship.",
+      "State-of-the-art computer lab with modern PCs, internet access, and software to enhance digital literacy and coding skills.",
   },
   {
     image:
-      "https://img.freepik.com/free-photo/lawyers-discussing-legal-documents_1098-18845.jpg?size=626&ext=jpg&ga=GA1.2.2102338123.1697049600",
-    title: "+2 Law",
+      "/facilities/scienceLab.png",
+    title: "Science Lab",
     description:
-      "Our +2 Law program provides a solid foundation in legal principles, critical thinking, and ethical considerations, preparing students for further studies in law and careers in the legal profession.",
+      "Fully-equipped physics, chemistry, and biology labs for hands-on experiments and practical learning.",
   },
   {
     image:
-      "https://img.freepik.com/free-photo/portrait-male-engineer-working-field-engineers-day-celebration_23-2151615120.jpg?semt=ais_hybrid&w=740&q=80",
-    title: "+2 Science",
+      "/facilities/playGround.png",
+    title: "Playground",
     description:
-      "Our +2 Science program offers a comprehensive curriculum that fosters critical thinking, practical skills, and a deep understanding of scientific principles to prepare students for higher education and careers in science and technology.",
+      "Spacious playground for sports, games, and physical education activities, encouraging fitness and teamwork.",
   },
   {
     image:
-      "https://img.freepik.com/free-photo/happy-business-people-working-office_53876-25021.jpg?size=626&ext=jpg&ga=GA1.2.2102338123.1697049600",
-    title: "+2 Management",
+      "/facilities/music&art.png",
+    title: "Music & Arts Room",
     description:
-      "Our +2 Management program is designed to equip students with essential business knowledge, leadership skills, and practical experience, preparing them for successful careers in the dynamic field of management and entrepreneurship.",
+      "Dedicated room for music, art, and creative activities to nurture students’ talents and creativity.",
   },
   {
     image:
-      "https://img.freepik.com/free-photo/lawyers-discussing-legal-documents_1098-18845.jpg?size=626&ext=jpg&ga=GA1.2.2102338123.1697049600",
-    title: "+2 Law",
+      "/facilities/cafeteria.png",
+    title: "Cafeteria",
     description:
-      "Our +2 Law program provides a solid foundation in legal principles, critical thinking, and ethical considerations, preparing students for further studies in law and careers in the legal profession.",
+      "Clean and hygienic cafeteria providing healthy meals and snacks for students and staff.",
   },
 ];
+
 
 const Faculties = () => {
   return (

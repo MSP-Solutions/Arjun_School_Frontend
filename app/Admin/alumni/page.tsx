@@ -42,12 +42,7 @@ const alumniSchema = z.object({
   batch: z.string().min(2, "Batch is required"),
   workingAs: z.string().min(2, "Working As is required"),
   image: z.any().optional(),
-  // image: z
-  //   .any()
-  //   .refine(
-  //     file => file instanceof File || typeof file === "string",
-  //     "Image is required",
-  //   ),
+
 });
 
 type AlumniFormData = z.infer<typeof alumniSchema>;

@@ -62,10 +62,10 @@ const PopUpBanner: React.FC = () => {
         {/* Rendering First Image Only */}
         {loading ? (
           <div>
-            <Skeleton className="bg-gray-200 h-[350px]" />{" "}
+            <Skeleton className="bg-gray-200 aspect-[4/4]" />{" "}
           </div>
-        ) : (
-          <div className="relative w-full h-[350px]">
+        ) : popUpData.image ? (
+          <div className="relative w-full aspect-[4/4]">
             <Image
               src={popUpData.image ?? "/placeholder.png"}
               alt="Popup Banner"
@@ -74,7 +74,7 @@ const PopUpBanner: React.FC = () => {
               priority
             />
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );
