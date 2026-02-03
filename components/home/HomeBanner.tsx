@@ -7,23 +7,15 @@ import Link from "next/link";
 // Replace with your actual images
 const slides = [
   {
-    smallText:
-      "Enroll In +2 Science At LRI Where Future Scientists And Engineers Take Shape",
-    title: "Ignite Curiosity. Build Tomorrow's Innovators.",
-    subtitle:
-      "Hands-on Labs, Expert Faculty & Pathways to Medicine, Engineering, and Technology.",
+   
     bg: "https://thumbs.dreamstime.com/b/college-student-boy-reading-book-exam-listening-to-music-via-headphones-laptop-youth-tutoring-education-technology-209295259.jpg",
   },
   {
-    title: "Build Amazing Websites",
-    subtitle:
-      "We create responsive, modern, and fast websites using Next.js and React.",
+   
     bg: "https://img.freepik.com/premium-photo/teacher-pupil-study-classroom-with-laptop-online-education_545934-3556.jpg",
   },
   {
-    title: "Get Your Projects Done",
-    subtitle:
-      "We help students complete their assignments and college projects efficiently.",
+   
     bg: "https://img.freepik.com/premium-photo/banner-teacher-pupil-school-boy-with-laptop-home-online-education-laptop-homeschooling_545934-17798.jpg?w=360",
   },
 ];
@@ -83,62 +75,11 @@ const HeroCarousel = () => {
               >
                 <div className="absolute inset-0 bg-black/40"></div>
 
-                {slide.smallText && (
-                  <motion.p
-                    initial={{ x: 50, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ duration: 0.8, delay: 0.2 }}
-                    className="relative text-sm md:text-lg font-light mb-2"
-                  >
-                    {slide.smallText}
-                  </motion.p>
-                )}
+              
 
-                <motion.h1
-                  initial={{ y: -50, opacity: 0 }} // start slightly above
-                  animate={{ y: 0, opacity: 1 }} // move to original position
-                  transition={{
-                    duration: 1, // smooth transition
-                    delay: 0.5,
-                    ease: "easeOut", // natural deceleration
-                  }}
-                  className="relative text-4xl md:text-6xl font-bold mb-4"
-                >
-                  {slide.title}
-                </motion.h1>
+                
 
-                <motion.p
-                  initial={{ x: -100, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{
-                    duration: 1,
-                    delay: 0.5,
-                    ease: "easeOut",
-                  }}
-                  className="relative text-lg md:text-2xl mb-8 px-4 md:px-0 max-w-2xl"
-                >
-                  {slide.subtitle}
-                </motion.p>
-
-                <motion.div
-                  initial={{ x: 50, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.6 }}
-                  className="relative flex flex-col md:flex-row gap-4"
-                >
-                  <Link
-                    href="/join"
-                    className="bg-orange-500 text-white font-semibold px-8 py-3 rounded-lg shadow-lg hover:bg-orange-800 hover:scale-105 transition-transform duration-400"
-                  >
-                    Join the Future Innovators
-                  </Link>
-                  <Link
-                    href="/apply"
-                    className="bg-transparent border border-white text-white font-semibold px-8 py-3 rounded-lg shadow-lg hover:bg-white hover:text-primary hover:scale-105 transition-transform duration-400"
-                  >
-                    Apply for +2 Science Today
-                  </Link>
-                </motion.div>
+               
               </motion.div>
             )
         )}
