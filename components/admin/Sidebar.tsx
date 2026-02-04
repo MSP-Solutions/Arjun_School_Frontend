@@ -8,6 +8,7 @@ import {
   ChevronRight,
   FileText,
   GraduationCap,
+  Image,
   Info,
   LayoutDashboard,
   LogOut,
@@ -37,7 +38,7 @@ const menuItems = [
   {
     name: "Banner",
     href: "/Admin/banner",
-    icon: Bell,
+    icon: Image,
   },
   {
     name: "Teacher",
@@ -62,6 +63,11 @@ const menuItems = [
   {
     name: "Contact Us",
     href: "/Admin/contact",
+    icon: Phone,
+  },
+  {
+    name: "Update Password",
+    href: "/Admin/update-password",
     icon: Phone,
   },
 ];
@@ -95,7 +101,7 @@ export default function Sidebar() {
               key={item.name}
               href={item.href}
               title={collapsed ? item.name : undefined}
-              className={`flex items-center gap-3 px-4 py-2 rounded-lg transition
+              className={`flex items-center gap-3 px-4 py-1.5 rounded-lg transition
                 ${
                   isActive
                     ? "bg-orange-500 text-white"

@@ -6,9 +6,9 @@ import { User } from "lucide-react";
 export default function AdminHeader() {
   // Later you can replace this with real user data
   const user = {
-    name: "Mahendra Thapa",
+    name: "Arjun Boarding School ",
     role: "Administrator",
-    image: "/PlaceholderPerson.png", // put image in /public/images/
+    image: "/logo.png", // put image in /public/images/
   };
 
   return (
