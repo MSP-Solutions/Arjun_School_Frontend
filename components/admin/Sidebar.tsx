@@ -1,22 +1,22 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import handleLogout from "@/utils/handleLogout";
 import {
-  LayoutDashboard,
-  Users,
-  LogOut,
+  Bell,
+  CalendarDays,
   ChevronLeft,
   ChevronRight,
-  Phone,
-  GraduationCap,
-  Bell,
-  Info,
   FileText,
-  CalendarDays,
+  GraduationCap,
+  Info,
+  LayoutDashboard,
+  LogOut,
+  Phone,
+  Users,
 } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useSidebar } from "./SidebarContext";
-import handleLogout from "@/utils/handleLogout";
 
 const menuItems = [
   {

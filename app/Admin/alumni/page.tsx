@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { z } from "zod";
@@ -28,13 +28,20 @@ import {
   axiosMultipartInstance,
 } from "@/utils/axiosinstance";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Eye, Pencil, Save, Trash2 } from "lucide-react";
+import { Eye, Pencil, Save, Search, Trash2 } from "lucide-react";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
 import toast from "react-hot-toast";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 // ---------------- ZOD Schema ----------------
 const alumniSchema = z.object({
@@ -42,7 +49,6 @@ const alumniSchema = z.object({
   batch: z.string().min(2, "Batch is required"),
   workingAs: z.string().min(2, "Working As is required"),
   image: z.any().optional(),
-
 });
 
 type AlumniFormData = z.infer<typeof alumniSchema>;
@@ -110,22 +116,65 @@ const AdminAlumniPage: React.FC = () => {
     maxFiles: 1,
   });
 
-  // ---------------- Fetch Alumni ----------------
-  const fetchAlumni = async (pageNumber: number) => {
-    try {
-      const res = await axiosMultipartInstance.get<AlumniResponse>(
-        `/api/alumni?page=${pageNumber}&size=${size}&name=`,
-      );
-      setAlumniList(res.data.alumni);
-      setPage(res.data.page);
-      setTotalPages(res.data.totalPages);
-      setLoading(false);
-    } catch (err) {
-      console.error("Failed to fetch alumni:", err);
-      setLoading(false);
-    }
-  };
+  /* ------------------ YEARS FOR DROPDOWN ------------------ */
+  const currentYear = new Date().getFullYear();
+  const years = Array.from({ length: 40 }, (_, i) => `${currentYear - i}`);
 
+  // ---------------- Search ----------------
+  const [nameInput, setNameInput] = useState("");
+  const [batchInput, setBatchInput] = useState("all");
+  const [roleInput, setRoleInput] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState({
+    name: "",
+    batch: "",
+    workingAs: "",
+  });
+
+  // Debounce search inputs
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch({
+        name: nameInput.trim(),
+        batch: batchInput === "all" ? "" : batchInput,
+        workingAs: roleInput.trim(),
+      });
+      setPage(0);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [nameInput, batchInput, roleInput]);
+
+  // ---------------- Fetch Alumni ----------------
+  const fetchAlumni = useCallback(
+    async (pageNumber: number) => {
+      setLoading(true);
+      try {
+        const params: Record<string, any> = {
+          page: pageNumber,
+          size,
+          ...debouncedSearch,
+        };
+
+        const res = await axiosMultipartInstance.get<AlumniResponse>(
+          "/api/admin/alumni",
+          { params },
+        );
+
+        setAlumniList(res.data.alumni);
+        setPage(res.data.page);
+        setTotalPages(res.data.totalPages);
+      } catch (err) {
+        console.error("Failed to fetch alumni:", err);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [debouncedSearch],
+  );
+
+  useEffect(() => {
+    fetchAlumni(page);
+  }, [fetchAlumni, page]);
   useEffect((): void => {
     const fetchInitialAlumni = async (): Promise<void> => {
       try {
@@ -156,73 +205,73 @@ const AdminAlumniPage: React.FC = () => {
   };
 
   const onSubmit: SubmitHandler<AlumniFormData> = async data => {
-  // If adding, image is required
-  if (!editing && !data.image) {
-    setImageError("Please select an image.");
-    return;
-  }
-
-  // If editing, image is optional if existing preview exists
-  if (editing && !data.image && !imagePreview) {
-    setImageError("Please select an image.");
-    return;
-  }
-
-  setLoadingForm(true);
-  try {
-    if (editing) {
-      // ---------------- Edit ----------------
-      const formData = new FormData();
-      formData.append("name", data.name);
-      formData.append("batch", data.batch);
-      formData.append("workingAs", data.workingAs);
-
-      if (data.image instanceof File) {
-        formData.append("image", data.image);
-      }
-
-      await axiosMultipartInstance.post(`/api/admin/alumni/${editing.id}`, formData);
-
-      setAlumniList(prev =>
-        prev.map(a =>
-          a.id === editing.id
-            ? {
-                ...a,
-                name: data.name,
-                batch: data.batch,
-                workingAs: data.workingAs,
-                image: data.image instanceof File ? imagePreview : a.image,
-              }
-            : a
-        )
-      );
-    } else {
-      // ---------------- Add ----------------
-      const formData = new FormData();
-      formData.append("name", data.name);
-      formData.append("batch", data.batch);
-      formData.append("workingAs", data.workingAs);
-      if (data.image instanceof File) formData.append("image", data.image);
-
-      await axiosMultipartInstance.post("/api/admin/alumni", formData);
-      fetchAlumni(0);
+    // If adding, image is required
+    if (!editing && !data.image) {
+      setImageError("Please select an image.");
+      return;
     }
 
-    setIsModalOpen(false);
-    reset({ name: "", batch: "", workingAs: "", image: "" });
-    setEditing(null);
-    setImagePreview(null);
-    setImageError(null);
-  } catch (err) {
-    console.error("Failed to save alumni:", err);
-    toast.error("Failed to save alumni!");
-  } finally {
-    setLoadingForm(false);
-  }
-};
+    // If editing, image is optional if existing preview exists
+    if (editing && !data.image && !imagePreview) {
+      setImageError("Please select an image.");
+      return;
+    }
 
+    setLoadingForm(true);
+    try {
+      if (editing) {
+        // ---------------- Edit ----------------
+        const formData = new FormData();
+        formData.append("name", data.name);
+        formData.append("batch", data.batch);
+        formData.append("workingAs", data.workingAs);
 
+        if (data.image instanceof File) {
+          formData.append("image", data.image);
+        }
 
+        await axiosMultipartInstance.post(
+          `/api/admin/alumni/${editing.id}`,
+          formData,
+        );
+
+        setAlumniList(prev =>
+          prev.map(a =>
+            a.id === editing.id
+              ? {
+                  ...a,
+                  name: data.name,
+                  batch: data.batch,
+                  workingAs: data.workingAs,
+                  image: data.image instanceof File ? imagePreview : a.image,
+                }
+              : a,
+          ),
+        );
+      } else {
+        // ---------------- Add ----------------
+        const formData = new FormData();
+        formData.append("name", data.name);
+        formData.append("batch", data.batch);
+        formData.append("workingAs", data.workingAs);
+        if (data.image instanceof File) formData.append("image", data.image);
+
+        await axiosMultipartInstance.post("/api/admin/alumni", formData);
+        fetchAlumni(0);
+      }
+
+      setIsModalOpen(false);
+      reset({ name: "", batch: "", workingAs: "", image: "" });
+      setEditing(null);
+      setImagePreview(null);
+      setImageError(null);
+    } catch (err) {
+      console.error("Failed to save alumni:", err);
+      toast.error("Failed to save alumni!");
+    } finally {
+      setLoadingForm(false);
+    }
+  };
 
   /* ---------------- DELETE ---------------- */
   const confirmDelete = (id: number) => {
@@ -261,6 +310,56 @@ const AdminAlumniPage: React.FC = () => {
       <div className="flex justify-between items-center mb-6 pb-2 border-primary border-b-2">
         <h1 className="text-h3 font-bold text-primary">Manage Alumni</h1>
         <Button onClick={openAddModal}>Add Alumni</Button>
+      </div>
+      {/* ---------------- Search Inputs ---------------- */}
+      <div className="grid md:grid-cols-3 gap-4 mb-6">
+        {/* Name */}
+        <div className="relative w-full">
+          <Input
+            placeholder="Search by Name"
+            value={nameInput}
+            onChange={e => setNameInput(e.target.value)}
+            className="pl-10"
+          />
+          <Search
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+            size={18}
+          />
+        </div>
+
+        {/* Batch */}
+        <div className="relative w-full max-h-20">
+          <Select value={batchInput} onValueChange={val => setBatchInput(val)}>
+            <SelectTrigger className="w-full ">
+              <div className="flex items-center justify-between">
+                <SelectValue placeholder="Select Batch Year" />
+                {/* <Search className="text-gray-400 ml-2" size={18} /> */}
+              </div>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Batches</SelectItem>
+              {years.map(year => (
+                <SelectItem key={year} value={year}>
+                  {year}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Working Role */}
+        <div className="relative w-full">
+          <Input
+            placeholder="Search by Working Role"
+            value={roleInput}
+            onChange={e => setRoleInput(e.target.value)}
+            className="pl-10"
+          />
+          <Search
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+            size={18}
+          />
+        </div>
       </div>
 
       {/* ---------------- Table ---------------- */}

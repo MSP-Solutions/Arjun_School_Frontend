@@ -2,51 +2,44 @@ import Image from "next/image";
 import Container from "../sheared/Container";
 import { Button } from "../ui/button";
 
-const FacultiesData = [
+const facilitiesData = [
   {
-    image:
-      "/facilities/library.png",
+    image: "/facilities/library.png",
     title: "Library",
     description:
       "A well-stocked library with books, journals, and digital resources to support students’ learning and research.",
   },
   {
-    image:
-      "/facilities/computerLab.png",
+    image: "/facilities/computerLab.png",
     title: "Computer Lab",
     description:
       "State-of-the-art computer lab with modern PCs, internet access, and software to enhance digital literacy and coding skills.",
   },
   {
-    image:
-      "/facilities/scienceLab.png",
+    image: "/facilities/scienceLab.png",
     title: "Science Lab",
     description:
       "Fully-equipped physics, chemistry, and biology labs for hands-on experiments and practical learning.",
   },
   {
-    image:
-      "/facilities/playGround.png",
+    image: "/facilities/playGround.png",
     title: "Playground",
     description:
       "Spacious playground for sports, games, and physical education activities, encouraging fitness and teamwork.",
   },
   {
-    image:
-      "/facilities/music&art.png",
+    image: "/facilities/music&art.png",
     title: "Music & Arts Room",
     description:
       "Dedicated room for music, art, and creative activities to nurture students’ talents and creativity.",
   },
   {
-    image:
-      "/facilities/cafeteria.png",
+    image: "/facilities/cafeteria.png",
     title: "Cafeteria",
     description:
       "Clean and hygienic cafeteria providing healthy meals and snacks for students and staff.",
   },
 ];
-
 
 const Faculties = () => {
   return (
@@ -63,8 +56,8 @@ const Faculties = () => {
 
       {/* Programs */}
       <div className="grid  md:grid-cols-3 grid-cols-1 pra-gap">
-        {FacultiesData.map((item, index) => {
-          const image = item.image;
+        {facilitiesData.map((item, index) => {
+          
           return (
             <div
               key={index}

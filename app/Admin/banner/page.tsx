@@ -17,25 +17,23 @@ import { useDropzone } from "react-dropzone";
 import { SubmitHandler, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 
-/* ---------------- TYPES ---------------- */
-
-interface BannerData {
+// ---------------- TYPES ----------------
+interface NoticeData {
   id: number;
-  image: string;
+  image: string; // backend URL
 }
 
-interface BannerForm {
+interface NoticeFormValues {
   id: number;
   image: File | null;
 }
 
+// ---------------- COMPONENT ----------------
 const Page: React.FC = () => {
-  const [banner, setBanner] = useState<BannerData[]>([]);
+  const [banner, setBanner] = useState<NoticeData[]>([]);
   const [loading, setLoading] = useState(true);
-
-  const [editing, setEditing] = useState<BannerData | null>(null);
+  const [editing, setEditing] = useState<NoticeData | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageError, setImageError] = useState<string | null>(null);
   const [loadingForm, setLoadingForm] = useState(false);
@@ -45,26 +43,31 @@ const Page: React.FC = () => {
 
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [selectedDeleteId, setSelectedDeleteId] = useState<number | null>(null);
+  const [updated, setUpdated] = useState<boolean>(false);
 
-  const { handleSubmit, reset, setValue } = useForm<BannerForm>({
+  const { handleSubmit, reset, setValue } = useForm<NoticeFormValues>({
     defaultValues: { id: 0, image: null },
   });
 
-  /* ---------------- FETCH ---------------- */
+  // ---------------- FETCH banner ----------------
   useEffect(() => {
     axiosMultipartInstance
       .get("/api/banner")
       .then(res => setBanner(res.data))
       .catch(console.error)
       .finally(() => setLoading(false));
-  }, []);
+  }, [updated]);
 
-  /* ---------------- DROPZONE ---------------- */
+  // ---------------- DROPZONE ----------------
   const onDrop = (acceptedFiles: File[]) => {
     const file = acceptedFiles[0];
     if (!file) return;
 
-    setValue("image", file);
+    setValue("image", file, { shouldValidate: true });
+
+    // cleanup previous preview
+    if (imagePreview) URL.revokeObjectURL(imagePreview);
+
     setImagePreview(URL.createObjectURL(file));
     setImageError(null);
   };
@@ -75,7 +78,7 @@ const Page: React.FC = () => {
     maxFiles: 1,
   });
 
-  /* ---------------- MODALS ---------------- */
+  // ---------------- MODALS ----------------
   const openAddModal = () => {
     reset({ id: 0, image: null });
     setEditing(null);
@@ -84,62 +87,83 @@ const Page: React.FC = () => {
     setIsModalOpen(true);
   };
 
-  const openEditModal = (item: BannerData) => {
+  const openEditModal = (item: NoticeData) => {
     setEditing(item);
     reset({ id: item.id, image: null });
-    setImagePreview(item.image); // ✅ existing image is valid
+    setImagePreview(item.image); // existing image
     setImageError(null);
     setIsModalOpen(true);
   };
 
-  /* ---------------- SUBMIT ---------------- */
-  const onSubmit: SubmitHandler<BannerForm> = data => {
-    const hasImage = !!imagePreview || !!data.image;
+  // ---------------- SUBMIT ----------------
+  const onSubmit: SubmitHandler<NoticeFormValues> = async data => {
+    // Validation
+    if (!editing && !data.image) {
+      setImageError("Please select an image.");
+      return;
+    }
 
-    //  Image required ONLY in ADD mode
-    if (!editing && !hasImage) {
-      setImageError("Please select an image");
+    // **Require new image in edit mode**
+    if (editing && !(data.image instanceof File)) {
+      setImageError("Please change the image to update.");
       return;
     }
 
     setLoadingForm(true);
-    setImageError(null);
 
-    const formData = new FormData();
+    try {
+      const formData = new FormData();
+      if (data.image instanceof File) {
+        formData.append("image", data.image);
+      }
 
-    //  Only send image if user selected a new one
-    if (data.image) {
-      formData.append("image", data.image);
+      const res = editing
+        ? await axiosMultipartInstance.post(
+            `/api/admin/banner/${editing.id}`,
+            formData,
+          )
+        : await axiosMultipartInstance.post("/api/admin/banner", formData);
+
+      const updatedItem: NoticeData = res.data;
+
+      if (editing) {
+        setBanner(prev =>
+          prev.map(item =>
+            item.id === updatedItem.id
+              ? { ...updatedItem, image: updatedItem.image || item.image }
+              : item,
+          ),
+        );
+        toast.dismiss();
+        toast.success("Banner updated successfully!");
+      } else {
+        setBanner(prev => [...prev, updatedItem]);
+        toast.dismiss();
+        toast.success("Banner added successfully!");
+      }
+
+      // cleanup previous object URL if a new file was uploaded
+      if (data.image instanceof File && imagePreview) {
+        URL.revokeObjectURL(imagePreview);
+      }
+
+      // reset form
+      setIsModalOpen(false);
+      reset({ id: 0, image: null });
+      setEditing(null);
+      setImagePreview(null);
+      setImageError(null);
+      setUpdated(prev => !prev);
+    } catch (err) {
+      console.error(err);
+      toast.dismiss();
+      toast.error(editing ? "Failed to update" : "Failed to create");
+    } finally {
+      setLoadingForm(false);
     }
-
-    const request = editing
-      ? axiosMultipartInstance.post(`/api/admin/banner/${editing.id}`, formData)
-      : axiosMultipartInstance.post("/api/admin/banner", formData);
-
-    request
-      .then(res => {
-        if (editing) {
-          setBanner(prev =>
-            prev.map(item => (item.id === editing.id ? res.data : item)),
-          );
-          toast.dismiss();
-          toast.success("Notice edit successfully!");
-        } else {
-          setBanner(prev => [...prev, res.data]);
-          toast.dismiss();
-          toast.success("Notice added successfully!");
-        }
-
-        setIsModalOpen(false);
-        reset({ id: 0, image: null });
-        setEditing(null);
-        setImagePreview(null);
-      })
-      .catch(console.error)
-      .finally(() => setLoadingForm(false));
   };
 
-  /* ---------------- DELETE ---------------- */
+  // ---------------- DELETE ----------------
   const confirmDelete = (id: number) => {
     setSelectedDeleteId(id);
     setDeleteDialogOpen(true);
@@ -151,12 +175,14 @@ const Page: React.FC = () => {
     axiosMultipartInstance
       .delete(`/api/admin/banner/${selectedDeleteId}`)
       .then(() => {
-        setBanner(prev => prev.filter(item => item.id !== selectedDeleteId));
+        setBanner(prev => prev.filter(n => n.id !== selectedDeleteId));
+        toast.dismiss();
         toast.success("Deleted successfully!");
       })
       .catch(err => {
-        toast.error("Failed to delete!");
         console.log(err);
+        toast.dismiss();
+        toast.error("Failed to delete!");
       })
       .finally(() => {
         setDeleteDialogOpen(false);
@@ -164,7 +190,7 @@ const Page: React.FC = () => {
       });
   };
 
-  /* ---------------- UI ---------------- */
+  // ---------------- UI ----------------
   return (
     <div className="max-w-7xl mx-auto px-2">
       <div className="flex justify-between items-center mb-6 border-b pb-2 border-primary border-b-2">
@@ -193,6 +219,7 @@ const Page: React.FC = () => {
                 }}
               >
                 <Image
+                  key={item.image} // force re-render if image changed
                   src={item.image || "/placeholder.png"}
                   alt="Banner"
                   fill
@@ -217,7 +244,7 @@ const Page: React.FC = () => {
         )}
       </div>
 
-      {/* ADD / EDIT MODAL */}
+      {/* ---------------- ADD / EDIT MODAL ---------------- */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
@@ -229,7 +256,7 @@ const Page: React.FC = () => {
               {...getRootProps()}
               className={`border-2 border-dashed rounded p-6 text-center cursor-pointer
               ${isDragActive ? "border-blue-500 bg-blue-50" : "border-gray-300"}
-              ${imageError && !imagePreview ? "border-red-500 bg-red-50" : ""}`}
+              ${imageError ? "border-red-500 bg-red-50" : ""}`}
             >
               <input disabled={loadingForm} {...getInputProps()} />
               {imagePreview ? "Image selected" : "Drag & drop image or click"}
@@ -260,7 +287,12 @@ const Page: React.FC = () => {
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => setIsModalOpen(false)}
+                onClick={() => {
+                  setIsModalOpen(false);
+                  if (imagePreview) URL.revokeObjectURL(imagePreview);
+                  setImagePreview(null);
+                  setImageError(null);
+                }}
               >
                 Cancel
               </Button>
@@ -269,8 +301,11 @@ const Page: React.FC = () => {
         </DialogContent>
       </Dialog>
 
-      {/* VIEW MODAL */}
-      <Dialog open={isViewModalOpen} onOpenChange={setIsViewModalOpen}>
+      {/* ---------------- VIEW MODAL ---------------- */}
+      <Dialog
+        open={isViewModalOpen}
+        onOpenChange={() => setIsViewModalOpen(false)}
+      >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Banner Image</DialogTitle>
@@ -288,12 +323,15 @@ const Page: React.FC = () => {
         </DialogContent>
       </Dialog>
 
-      {/* DELETE MODAL */}
+      {/* ---------------- DELETE MODAL ---------------- */}
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
             <DialogTitle>Confirm Delete</DialogTitle>
-            <p>This action cannot be undone.</p>
+            <p>
+              Are you sure you want to delete this banner? This action cannot be
+              undone.
+            </p>
           </DialogHeader>
           <DialogFooter className="flex justify-end gap-2">
             <Button
