@@ -140,22 +140,22 @@ const Footer = () => {
             {/* Information Officer Section */}
             <div className="space-y-4">
               <h3 className="text-lg font-semibold mb-4">
-                Information Officer/CAO
+                Vice Principal 
               </h3>
               <div className="flex flex-col items-start md:items-start">
                 {/* Placeholder for officer image; replace with actual image URL */}
                 <Image
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYv-qZFL7Svj6edQQ9FXORZnbsBb4080JFiQ&s" // Replace with actual photo path
-                  alt="Dipak Joshi"
+                  src="/team/vivekPanthi.jpeg" // Replace with actual photo path
+                  alt="Vivek Panthi"
                   width={100}
                   height={150}
                   className="rounded mb-2"
                 />
                 <p className="text-sm">
-                  name - CEO
+                  name - Mr. Vivek Panthi
                 </p>
-                <p className="text-sm">email.edu.np</p>
-                <p className="text-sm">+977-98XXXXXXXX</p>
+                <p className="text-sm">panthivivek@gmail.com</p>
+                <p className="text-sm">+977-980000000</p>
               </div>
             </div>
           </div>

@@ -55,7 +55,7 @@ const HeroCarousel = () => {
     });
   };
 
-  if (loading) return null;
+
 
   return (
     <section className="relative w-full h-[380px] overflow-hidden">

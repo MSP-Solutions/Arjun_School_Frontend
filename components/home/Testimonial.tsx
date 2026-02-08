@@ -20,71 +20,60 @@ interface Testimonial {
 }
 
 const testimonials: Testimonial[] = [
+  
   {
-    name: "Nitu Shah Budathoki",
+    name: "Mr. Dhan Bahadur K.C",
+    title: "Principal, Arjun Boarding School",
+    quote:
+      "Welcome to Arjun Boarding School, where education goes beyond textbooks. Our goal is to nurture well-rounded individuals by fostering curiosity, confidence, and compassion, preparing our students to face the future with integrity and purpose.",
+    imageSrc: "/team/danBahadur.png",
+  },
+  {
+    name: "Mr. Vivek Panthi",
+    title: "Vice Principal, Arjun Boarding School",
+    quote:
+      "At Arjun Boarding School, we focus on creating a disciplined yet caring learning environment. Our teachers work closely with students to support academic excellence, moral values, and overall personal growth. It is rewarding to see our students become confident and responsible learners.",
+    imageSrc: "/team/vivekPanthi.jpeg",
+  },
+  {
+    name: "Mr. Surya Bahadur Sen",
+    title: "Board Member & Shareholder, Arjun Boarding School",
+    quote:
+      "Arjun Boarding School is guided by strong values, clear vision, and a commitment to quality education. The institution continuously works toward maintaining high academic standards while ensuring a safe and supportive environment for every student.",
+    imageSrc: "/logo.png",
+  },
+  {
+    name: "Mr. Dilli Raj Bhusal",
+    title: "Co-Founder, Arjun Boarding School",
+    quote:
+      "From the very beginning, our vision has been to provide holistic education that balances academics, character building, and life skills. At Arjun Boarding School, we believe every child deserves guidance, encouragement, and opportunities to discover their true potential.",
+    imageSrc: "/team/dilliRajBhusal.png",
+  },
+  {
+    name: "Mrs. Roshan Bhusal",
     title: "Parent, Arjun Boarding School",
     quote:
-      "Arjun Boarding School is truly wonderful. My child enjoys a variety of facilities and learns so much every day. The school encourages moral values and broadens their knowledge in meaningful ways.",
-    imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYv-qZFL7Svj6edQQ9FXORZnbsBb4080JFiQ&s",
+      "As a parent, I am grateful for the care and dedication shown by the teachers at Arjun Boarding School. My child feels safe, motivated, and eager to learn every day. The school has played a vital role in building confidence and positive values.",
+    imageSrc: "/team/roshan.png",
   },
   {
-    name: "Mrs. Yashodhara Pant",
-    title: "Founder Trustee",
-    quote:
-      "It is an honor to guide and support our students at Arjun Boarding School. We are committed to nurturing every child’s potential and fostering a safe, inspiring environment for learning and growth.",
-    imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYv-qZFL7Svj6edQQ9FXORZnbsBb4080JFiQ&s",
-  },
-  {
-    name: "Mr. Badal Pradhan",
-    title: "Principal",
-    quote:
-      "Welcome to Arjun Boarding School, where education goes beyond textbooks. We aim to develop well-rounded individuals with curiosity, confidence, and compassion, preparing them for a bright future.",
-    imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYv-qZFL7Svj6edQQ9FXORZnbsBb4080JFiQ&s",
-  },
-  {
-    name: "Mrs. Anita Sharma",
+    name: "Mr. Susan Shrestha",
     title: "Parent, Arjun Boarding School",
     quote:
-      "The teachers and staff at Arjun Boarding School truly care about each child. My daughter has developed confidence, curiosity, and a love for learning that I never imagined.",
-    imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0zC6SakjzU8k4v0N78d6aL54qMNZg1h4F3w&s",
+      "Arjun Boarding School has provided my child with a supportive and encouraging learning environment. The teachers genuinely care about student progress, and I have seen noticeable growth in my child’s confidence, discipline, and love for learning.",
+    imageSrc: "/team/susan.png",
   },
+ 
   {
-    name: "Mr. Suresh Thapa",
-    title: "Parent, Arjun Boarding School",
-    quote:
-      "Arjun Boarding School has created a nurturing environment where students excel academically while learning values and responsibility. I am grateful for the dedication of the staff.",
-    imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzLzFdZx0nCpl7R_hNfS2vPR-WBLuJXpVaqA&s",
-  },
-  {
-    name: "Ms. Rekha Joshi",
-    title: "Alumni",
-    quote:
-      "I am proud to be an alumna of Arjun Boarding School. The guidance I received here shaped my academic journey and instilled in me discipline, curiosity, and compassion.",
-    imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkM0H-0n5ZL7hzG1lHZhUv7eTL8v_EYxW4SQ&s",
-  },
-  {
-    name: "Mr. Rajesh Koirala",
-    title: "Teacher, Arjun Boarding School",
-    quote:
-      "Teaching at Arjun Boarding School is a rewarding experience. The students are motivated and eager to learn, making every day fulfilling as an educator.",
-    imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzT7k-K1OqY1jz6b6zq6dO1XYM0f5TqvYxRQ&s",
-  },
-  {
-    name: "Mrs. Sunita Gurung",
-    title: "Parent, Arjun Boarding School",
-    quote:
-      "Arjun Boarding School goes above and beyond in supporting each child’s growth. The school’s focus on academics, ethics, and creativity makes it an ideal environment for learning.",
-    imageSrc:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8vB0TkHhRt6hVgXh6T2XU4gKpqlQl3KAbAA&s",
-  },
+  name: "Mr. Mahendra Thapa",
+  title: "Parent, Arjun Boarding School",
+  quote:
+    "Since enrolling my child at Arjun Boarding School, I have noticed a positive change in both academics and behavior. The teachers are supportive, attentive, and always communicate with parents. I feel confident knowing my child is learning in a safe, disciplined, and caring environment.",
+  imageSrc: "/logo.png",
+}
+
 ];
+
 
 const TestimonialSection: React.FC = () => {
   return (
