@@ -1,9 +1,10 @@
 import Container from "@/components/sheared/Container";
 import GalleryComponent from "./GalleryComponent";
 import Link from "next/link";
-export const metadata = {
-  title: "Gallery",
-  description: "Explore our collection of captivating images in the gallery.",
+import { Metadata } from "next";
+export const metadata : Metadata = {
+  title: "Gallery | Arjun Boarding School",
+  description: "Explore the photo gallery of Arjun Boarding School, showcasing our vibrant School life, events, and student activities.",
 };
 
 const page = () => {

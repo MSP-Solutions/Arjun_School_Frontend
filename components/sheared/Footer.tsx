@@ -154,8 +154,8 @@ const Footer = () => {
                 <p className="text-sm">
                   name - Mr. Vivek Panthi
                 </p>
-                <p className="text-sm">panthivivek@gmail.com</p>
-                <p className="text-sm">+977-980000000</p>
+                {/* <p className="text-sm">panthivivek@gmail.com</p>
+                <p className="text-sm">+977-980000000</p> */}
               </div>
             </div>
           </div>

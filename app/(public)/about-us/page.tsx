@@ -3,7 +3,7 @@ import OurTeamComponent from "../../../components/aboutUs/OurTeamComponent";
 import AboutUsComponent from "./AboutUsComponent";
 
 export const metadata: Metadata = {
-  title: "About Us | Our School",
+  title: "About Us | Arjun Boarding School",
   description:
     "Learn more about our school, our values, and our commitment to quality education.",
 };

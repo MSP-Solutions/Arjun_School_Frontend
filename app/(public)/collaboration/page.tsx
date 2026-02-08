@@ -3,7 +3,7 @@ import CollaborationComp from "./CollaborationComp";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Collaboration",
+  title: "Collaboration | Arjun Boarding School",
   description: "Collaboration page of our website",
 };
 
