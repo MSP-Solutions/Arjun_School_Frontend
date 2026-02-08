@@ -1,10 +1,10 @@
 import React from "react";
-import EventsProjects from "./EventsProjects";
+// import EventsProjects from "./EventsProjects";
 
 const page = () => {
   return (
     <>
-      <EventsProjects />
+      {/* <EventsProjects /> */}
     </>
   );
 };

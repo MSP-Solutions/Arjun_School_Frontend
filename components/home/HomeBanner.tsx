@@ -62,7 +62,9 @@ const HeroCarousel = () => {
       <AnimatePresence initial={false} custom={direction}>
         {loading
           ? Array.from({ length: 2 }).map((_, index) => {
-              return <Skeleton className="h-full w-full bg-gray-300" key={index} />;
+              return (
+                <Skeleton className="h-full w-full bg-gray-300" key={index} />
+              );
             })
           : bannerImage.map(
               (slide, index) =>

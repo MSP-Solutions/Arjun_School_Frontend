@@ -106,26 +106,7 @@ export function NavigationBar() {
             >
               Facilities
             </Link>
-            {/* <Accordion type="single" collapsible className="w-full">
-              <AccordionItem value="facilities">
-                <AccordionTrigger className="text-sm font-medium">
-                  Facilities
-                </AccordionTrigger>
-                <AccordionContent>
-                  <div className="flex flex-col space-y-2 pl-4">
-                    {facilities.map(item => (
-                      <Link
-                        key={item.label}
-                        href={item.href}
-                        className="text-sm"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion> */}
+
             <hr />
             <Link
               href="/news"
@@ -139,18 +120,7 @@ export function NavigationBar() {
               News
             </Link>
             <hr />
-            {/* <Link
-              href="/events-&-projects"
-              className={` text-sm  px-2  py-2  rounded-sm hover:underline  font-semibold ${
-                isActive("/events-&-projects")
-                  ? "bg-orange-500 text-white"
-                  : "hover:bg-orange-500 hover:text-white"
-              }`}
-              onClick={() => setOpen(false)}
-            >
-              Events & Projects
-            </Link> */}
-            
+
             <hr />
             <Link
               href="/collaboration"
@@ -162,6 +132,18 @@ export function NavigationBar() {
               onClick={() => setOpen(false)}
             >
               Collaboration
+            </Link>
+            <hr />
+            <Link
+              href="/gallery"
+              className={` text-sm  px-2  py-2  rounded-sm hover:underline  font-semibold ${
+                isActive("/gallery")
+                  ? "bg-orange-500 text-white"
+                  : "hover:bg-orange-500 hover:text-white"
+              }`}
+              onClick={() => setOpen(false)}
+            >
+              Gallery
             </Link>
             <hr />
           </nav>
@@ -204,7 +186,7 @@ export function NavigationBar() {
 
   return (
     <div className="flex justify-between items-center sm:pl-4">
-      <div >
+      <div>
         <Image
           src="/toplogo.png"
           alt="School Logo"
@@ -318,6 +300,21 @@ export function NavigationBar() {
                 href="/collaboration"
               >
                 Collaboration
+              </Link>
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuLink
+              asChild
+              className={navigationMenuTriggerStyle()}
+            >
+              <Link
+                className={`  ${
+                  isActive("/gallery") ? "bg-orange-500 text-white" : ""
+                }`}
+                href="/gallery"
+              >
+                Gallery
               </Link>
             </NavigationMenuLink>
           </NavigationMenuItem>

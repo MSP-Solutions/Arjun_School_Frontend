@@ -15,7 +15,10 @@ const LatestNews = () => {
         <h2 className="text-h2 font-bold text-primary border-b-2 border-primary sm:pb-2 pb-1">
           Latest News
         </h2>
-        <Button onClick={()=>router.push("/news")} className="sm:px-8 sm:py-4 hover:bg-primary/90 ">
+        <Button
+          onClick={() => router.push("/news")}
+          className="sm:px-8 sm:py-4 hover:bg-primary/90 "
+        >
           View All News
         </Button>
       </div>
@@ -43,7 +46,7 @@ const LatestNews = () => {
               >
                 <p className="text-h3 font-semibold">{item.title}</p>
                 <p
-                  className="text-sm line-clamp-2 wrap-break-words "
+                  className="text-sm line-clamp-2  "
                   dangerouslySetInnerHTML={{ __html: item.description }}
                 />
               </div>

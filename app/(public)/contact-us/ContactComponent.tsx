@@ -129,7 +129,7 @@ const ContactComponent: React.FC = () => {
       </svg>
     ),
     title: "Location",
-    content: ["Kalanki,", "Kathmandu, Nepal"],
+    content: ["Resunga Municipality-01, Tamghas, Gulmi, Nepal"],
   },
 ];
 
@@ -139,7 +139,7 @@ const ContactComponent: React.FC = () => {
         className="relative w-full h-[300px] md:h-[300px] bg-center bg-cover"
         style={{
           backgroundImage:
-            "url('https://t4.ftcdn.net/jpg/04/28/83/13/360_F_428831304_hJvIAY5N71vNZE2TOEFA19IWOlgwqJFO.jpg')",
+            "url('https://ctl.net/cdn/shop/files/Contact_Us_Banner_2160x.png?v=1753742545')",
         }}
       >
         {/* Overlay */}

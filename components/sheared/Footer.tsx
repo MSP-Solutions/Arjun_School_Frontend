@@ -1,103 +1,173 @@
 // components/Footer.tsx
-
-import React from 'react';
-import Image from 'next/image';
-import Container from './Container';
+"use client";
+import React from "react";
+import Image from "next/image";
+import Container from "./Container";
+import { useContactInfo } from "@/hooks/useContactInfo";
+import Link from "next/link";
+import { useAboutData } from "@/hooks/aboutHooks";
+import { Skeleton } from "../ui/skeleton";
 
 const Footer = () => {
+  const { data, loading } = useContactInfo();
+  const { aboutData, aboutLoading } = useAboutData();
   return (
-    <div className='bg-primary'>
+    <div className="bg-primary">
       <footer className=" text-white  relative">
-      <Container className=" mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* School Info Section */}
-          <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              {/* Placeholder for logo image; replace with actual logo URL */}
-              <Image
-                src="/logo.png" 
-                alt=" School Logo"
-                width={50}
-                height={50}
-                className="rounded-full"
-              />
-              <div>
-                <h2 className="text-2xl font-bold">SCHOOL NAME</h2>
-                <p className="text-sm">LEAD THE WORLD L.R.I WAY</p>
+        <Container className=" mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* School Info Section */}
+            <div className="space-y-4">
+              <div className="flex items-center space-x-2">
+                {/* Placeholder for logo image; replace with actual logo URL */}
+                <Image
+                  src="/logo.png"
+                  alt=" School Logo"
+                  width={50}
+                  height={50}
+                  className="rounded-full bg-white p-0.5"
+                />
+                <div>
+                  <h2 className="text-2xl font-bold">Arjun Boarding School</h2>
+                </div>
+              </div>
+              {/* <p className="text-sm ">Excellence in Education Since 1983 A.D.</p> */}
+              {aboutLoading ? (
+                <div className="space-y-2">
+                  <Skeleton className="w-full h-3" />
+                  <Skeleton className="w-full h-3" />
+                  <Skeleton className="w-full h-3" />
+                  <Skeleton className="w-[90%] h-3" />
+                  <Skeleton className="w-[50%] h-3" />
+                </div>
+              ) : aboutData && aboutData.length > 0 ? (
+                (() => {
+                  const aboutUsItem = aboutData.find(
+                    item => item.title === "About Us",
+                  );
+                  return aboutUsItem ? (
+                    <p
+                      key={aboutUsItem.id}
+                      dangerouslySetInnerHTML={{
+                        __html: aboutUsItem.description,
+                      }}
+                      className=" line-clamp-5 -pt-8"
+                    />
+                  ) : (
+                    <p>No &#34;About Us&#24; found</p>
+                  );
+                })()
+              ) : (
+                <p>No data found</p>
+              )}
+            </div>
+
+            {/* Quick Links Section */}
+            <div>
+              <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
+              <nav className="flex flex-col space-y-3 ">
+                <Link
+                  href="/"
+                  className={` text-sm    rounded-sm hover:underline  font-semibold `}
+                  // onClick={() => setOpen(false)}
+                >
+                  Home
+                </Link>
+
+                <Link
+                  href="/about-us"
+                  className={` text-sm    rounded-sm hover:underline  font-semibold `}
+                  // onClick={() => setOpen(false)}
+                >
+                  About Us
+                </Link>
+
+                <Link
+                  href="/alumni"
+                  className={` text-sm   rounded-sm hover:underline  font-semibold `}
+                >
+                  Alumni
+                </Link>
+
+                <Link
+                  href="/facilities"
+                  className={` text-sm    rounded-sm hover:underline  font-semibold `}
+                >
+                  Facilities
+                </Link>
+
+                <Link
+                  href="/news"
+                  className={` text-sm  rounded-sm hover:underline  font-semibold `}
+                >
+                  News
+                </Link>
+
+                <Link
+                  href="/collaboration"
+                  className={` text-sm  rounded-sm hover:underline  font-semibold `}
+                >
+                  Collaboration
+                </Link>
+              </nav>
+            </div>
+
+            {/* location  and contact information */}
+            <div className="mb-8 space-y-2">
+              <h3 className="text-lg font-semibold mb-4">
+                Contact Information
+              </h3>
+              <p className="text-sm">
+                Resunga Municipality-01, Tamghas, Gulmi, Nepal
+              </p>
+              <div className="space-y-1 text-sm">
+                <div>
+                  {loading ? <Skeleton className="w-full h-3" /> : data?.email}
+                </div>
+              </div>
+              <div className="space-y-1 text-sm">
+                <div className="flex items-center gap-2">
+                  School:{" "}
+                  {loading ? (
+                    <Skeleton className="w-[60%] h-3" />
+                  ) : (
+                    data?.phoneNumber
+                  )}
+                </div>
               </div>
             </div>
-            <p className="text-sm">Celebrating the 38 years of Excellence since 1988 A.D.</p>
-            <p className="text-sm">
-              Kalanki -14, Kathmandu, Bagmati<br />
-              Province, Nepal
-            </p>
-            <div className="space-y-1 text-sm">
-              <p>info@lrishchool.edu.np</p>
-              <p>plus2@lrishchool.edu.np</p>
-              <p>feedback@lrishchool.edu.np</p>
-            </div>
-            <div className="space-y-1 text-sm">
-              <p>School: +977-1-5970115</p>
-              <p>College: +977-1-5218515</p>
+
+            {/* Information Officer Section */}
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold mb-4">
+                Information Officer/CAO
+              </h3>
+              <div className="flex flex-col items-start md:items-start">
+                {/* Placeholder for officer image; replace with actual image URL */}
+                <Image
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYv-qZFL7Svj6edQQ9FXORZnbsBb4080JFiQ&s" // Replace with actual photo path
+                  alt="Dipak Joshi"
+                  width={100}
+                  height={150}
+                  className="rounded mb-2"
+                />
+                <p className="text-sm">
+                  name - CEO
+                </p>
+                <p className="text-sm">email.edu.np</p>
+                <p className="text-sm">+977-98XXXXXXXX</p>
+              </div>
             </div>
           </div>
+        </Container>
 
-          {/* Important Links Section */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Important Links</h3>
-            <ul className="space-y-2 text-sm">
-              <li>National Examinations Board</li>
-              <li>Ministry of Education</li>
-              <li>Department of Education</li>
-              <li>Curriculum Development Centre</li>
-              <li>Center for Education and Human Resource Development</li>
-              <li>National Examinations Board</li>
-              <li>E-Pustakalaya Learning</li>
-            </ul>
-          </div>
-
-          {/* Quick Links Section */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2 text-sm">
-              <li>Latest News</li>
-              <li>About LRI</li>
-              <li>Academic Programs</li>
-              <li>+2 Departments</li>
-              <li>Our Facilities</li>
-              <li>LRI Lifestyle</li>
-              <li>Online Payments</li>
-              <li>Online Sitemaps</li>
-            </ul>
-          </div>
-
-          {/* Information Officer Section */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold mb-4">Information Officer/CAO</h3>
-            <div className="flex flex-col items-start md:items-start">
-              {/* Placeholder for officer image; replace with actual image URL */}
-              <Image
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYv-qZFL7Svj6edQQ9FXORZnbsBb4080JFiQ&s" // Replace with actual photo path
-                alt="Dipak Joshi"
-                width={150}
-                height={150}
-                className="rounded mb-2"
-              />
-              <p className="text-sm">name - Chief Administrative Officer (CAO)</p>
-              <p className="text-sm">email.edu.np</p>
-              <p className="text-sm">+977-98XXXXXXXX</p>
-            </div>
+        {/* Bottom Bar */}
+        <div className="bg-secondary sm:py-6 py-3 mt-8 relative">
+          <div className="container mx-auto px-4 text-center text-white text-sm">
+            © 2025 All Right Reserved By Arjun Boarding School
           </div>
         </div>
-      </Container>
-
-      {/* Bottom Bar */}
-      <div className="bg-secondary sm:py-6 py-3 mt-8 relative">
-        <div className="container mx-auto px-4 text-center text-white text-sm">
-          © 2025 All Right Reserved By school name
-        </div>
-      </div>
-    </footer>
+      </footer>
     </div>
   );
 };

@@ -11,7 +11,9 @@ const nextConfig = {
       "media.gettyimages.com",
       "images.unsplash.com",
       "res.cloudinary.com", // <- remove http://
-      "media.istockphoto.com"
+      "media.istockphoto.com",
+      "www.schudio.com",
+      "t3.ftcdn.net"
     ],
   },
 };

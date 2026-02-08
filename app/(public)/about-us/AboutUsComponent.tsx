@@ -34,7 +34,7 @@ const AboutUsComponent: React.FC = () => {
         className="relative w-full h-[300px] md:h-[300px] bg-center bg-cover"
         style={{
           backgroundImage:
-            "url('https://t4.ftcdn.net/jpg/04/28/83/13/360_F_428831304_hJvIAY5N71vNZE2TOEFA19IWOlgwqJFO.jpg')",
+            "url('https://media.istockphoto.com/id/1164371092/photo/pencil-tray-and-an-apple-on-notebooks-on-school-teachers-desk.jpg?s=612x612&w=0&k=20&c=yXFrDEMvIYqvD8i6YS3ezuUv9_5BeLgas7x1l_27qdo=')",
         }}
       >
         {/* Overlay */}

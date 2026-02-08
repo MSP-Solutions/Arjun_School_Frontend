@@ -19,53 +19,53 @@ const Message: Message[] = [
   {
     name: 'Mrs. Yashodhara Pant',
     title: 'Founder Trustee',
-    quote: 'I am honored and privileged to use this platform to convey our commitment to serving, promoting, and nurturing the boundless potential of your children...',
-    imageSrc: 'https://img.freepik.com/free-photo/portrait-smiling-charming-young-man-grey-t-shirt-standing-against-plain-background_23-2148213406.jpg?semt=ais_hybrid&w=740&q=80',
+    quote: 'It fills my heart with joy to see our students grow into confident, compassionate, and curious individuals. Our mission has always been to nurture every child’s potential and provide a safe, inspiring environment for learning at Arjun Boarding School.',
+    imageSrc: 'https://img.freepik.com/free-photo/portrait-smiling-charming-woman-standing-against-plain-background_23-2148213406.jpg',
   },
   {
-    name: 'Badal Pradhan',
+    name: 'Mr. Badal Pradhan',
     title: 'Principal',
-    quote: 'I would like to welcome one and all to LRI, an institution where education transcends traditional boundaries with a mission to nurture well-rounded in...',
-    imageSrc: 'https://img.freepik.com/free-photo/portrait-smiling-charming-young-man-grey-t-shirt-standing-against-plain-background_23-2148213406.jpg?semt=ais_hybrid&w=740&q=80',
+    quote: 'At Arjun Boarding School, we focus on holistic education—balancing academics, creativity, and character development. Every child here is encouraged to explore, question, and excel in their own unique way.',
+    imageSrc: 'https://img.freepik.com/free-photo/portrait-smiling-man-standing-against-plain-background_23-2148213406.jpg',
+  },
+  {
+    name: 'Mrs. Anita Sharma',
+    title: 'Parent',
+    quote: 'I am so grateful to the teachers and staff at Arjun Boarding School. My child feels motivated every day and enjoys coming to school. The dedication and care they provide is truly remarkable.',
+    imageSrc: 'https://img.freepik.com/free-photo/portrait-smiling-woman-outdoors_23-2148213406.jpg',
+  },
+  {
+    name: 'Mr. Suresh Thapa',
+    title: 'Parent',
+    quote: 'Arjun Boarding School has created a learning environment that inspires curiosity and creativity. My child has developed confidence and a love for learning that I couldn’t have imagined.',
+    imageSrc: 'https://img.freepik.com/free-photo/portrait-smiling-man-outdoors_23-2148213406.jpg',
+  },
+  {
+    name: 'Ms. Rekha Joshi',
+    title: 'Alumni',
+    quote: 'I am proud to be an alumna of Arjun Boarding School. The guidance and support I received here shaped not only my academics but also my values and aspirations. It truly is a school that prepares students for life.',
+    imageSrc: 'https://img.freepik.com/free-photo/portrait-confident-woman_23-2148213406.jpg',
+  },
+  {
+    name: 'Mr. Rajesh Koirala',
+    title: 'Teacher',
+    quote: 'Teaching at Arjun Boarding School is a rewarding experience. The students are eager to learn, the environment is collaborative, and every day brings new opportunities to make a positive impact.',
+    imageSrc: 'https://img.freepik.com/free-photo/portrait-smiling-man-standing_23-2148213406.jpg',
   },
   {
     name: 'Mrs. Yashodhara Pant',
     title: 'Founder Trustee',
-    quote: 'I am honored and privileged to use this platform to convey our commitment to serving, promoting, and nurturing the boundless potential of your children...',
-    imageSrc: 'https://img.freepik.com/free-photo/portrait-smiling-charming-young-man-grey-t-shirt-standing-against-plain-background_23-2148213406.jpg?semt=ais_hybrid&w=740&q=80',
+    quote: 'Our commitment is to provide excellence in education and create a community where children can thrive academically, socially, and emotionally at Arjun Boarding School. Seeing their progress is our greatest reward.',
+    imageSrc: 'https://img.freepik.com/free-photo/portrait-smiling-charming-woman-standing-against-plain-background_23-2148213406.jpg',
   },
   {
-    name: 'Badal Pradhan',
+    name: 'Mr. Badal Pradhan',
     title: 'Principal',
-    quote: 'I would like to welcome one and all to LRI, an institution where education transcends traditional boundaries with a mission to nurture well-rounded in...',
-    imageSrc: 'https://img.freepik.com/free-photo/portrait-smiling-charming-young-man-grey-t-shirt-standing-against-plain-background_23-2148213406.jpg?semt=ais_hybrid&w=740&q=80',
+    quote: 'Education at Arjun Boarding School is about more than textbooks; it’s about nurturing a mindset of curiosity, responsibility, and compassion. We take pride in every student’s journey.',
+    imageSrc: 'https://img.freepik.com/free-photo/portrait-smiling-man-standing-against-plain-background_23-2148213406.jpg',
   },
-  {
-    name: 'Mrs. Yashodhara Pant',
-    title: 'Founder Trustee',
-    quote: 'I am honored and privileged to use this platform to convey our commitment to serving, promoting, and nurturing the boundless potential of your children...',
-    imageSrc: 'https://img.freepik.com/free-photo/portrait-smiling-charming-young-man-grey-t-shirt-standing-against-plain-background_23-2148213406.jpg?semt=ais_hybrid&w=740&q=80',
-  },
-  {
-    name: 'Badal Pradhan',
-    title: 'Principal',
-    quote: 'I would like to welcome one and all to LRI, an institution where education transcends traditional boundaries with a mission to nurture well-rounded in...',
-    imageSrc: 'https://img.freepik.com/free-photo/portrait-smiling-charming-young-man-grey-t-shirt-standing-against-plain-background_23-2148213406.jpg?semt=ais_hybrid&w=740&q=80',
-  },
-  {
-    name: 'Mrs. Yashodhara Pant',
-    title: 'Founder Trustee',
-    quote: 'I am honored and privileged to use this platform to convey our commitment to serving, promoting, and nurturing the boundless potential of your children...',
-    imageSrc: 'https://img.freepik.com/free-photo/portrait-smiling-charming-young-man-grey-t-shirt-standing-against-plain-background_23-2148213406.jpg?semt=ais_hybrid&w=740&q=80',
-  },
-  {
-    name: 'Badal Pradhan',
-    title: 'Principal',
-    quote: 'I would like to welcome one and all to LRI, an institution where education transcends traditional boundaries with a mission to nurture well-rounded in...',
-    imageSrc: 'https://img.freepik.com/free-photo/portrait-smiling-charming-young-man-grey-t-shirt-standing-against-plain-background_23-2148213406.jpg?semt=ais_hybrid&w=740&q=80',
-  },
-  // Add more testimonials here if needed to test the carousel
 ];
+
 
 const MessageSection: React.FC = () => {
   return (

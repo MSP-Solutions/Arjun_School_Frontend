@@ -3,17 +3,18 @@
 import handleLogout from "@/utils/handleLogout";
 import {
   Bell,
-  CalendarDays,
   ChevronLeft,
   ChevronRight,
   FileText,
   GraduationCap,
   Image,
+  Images,
   Info,
   LayoutDashboard,
+  Lock,
   LogOut,
   Phone,
-  Users,
+  Users
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -56,9 +57,9 @@ const menuItems = [
     icon: FileText,
   },
   {
-    name: "Events&Projects",
-    href: "/Admin/events",
-    icon: CalendarDays,
+    name: "Gallery",
+    href: "/Admin/gallery",
+    icon: Images,
   },
   {
     name: "Contact Us",
@@ -68,7 +69,7 @@ const menuItems = [
   {
     name: "Update Password",
     href: "/Admin/update-password",
-    icon: Phone,
+    icon: Lock,
   },
 ];
 

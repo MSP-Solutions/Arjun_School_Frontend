@@ -54,7 +54,7 @@ const PopUpBanner: React.FC = () => {
         {/* Close Button */}
         <button
           onClick={() => setShow(false)}
-          className="absolute top-2 right-3 z-10 text-3xl font-bold text-white cursor-pointer hover:text-red-400"
+          className="absolute top-2 right-3 z-10 text-3xl font-bold  cursor-pointer text-black hover:text-red-400"
         >
           ×
         </button>

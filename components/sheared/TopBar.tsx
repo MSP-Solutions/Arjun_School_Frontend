@@ -10,7 +10,7 @@ const TopBar = () => {
   const { data, loading } = useContactInfo();
 
   return (
-    <div className="flex justify-between items-center  px-4  text-sm bg-primary text-white md:pb-8 pb-1 pt-1">
+    <div className="flex justify-between items-center  px-4  text-sm bg-primary text-white  pb-1 pt-1">
       <div className="flex gap-4">
         <div className="flex items-center gap-2">
           <IoMailOpenOutline size={20} />{" "}

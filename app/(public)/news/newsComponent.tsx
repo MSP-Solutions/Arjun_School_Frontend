@@ -80,7 +80,7 @@ const NewsComponent = () => {
         className="relative w-full h-[300px] bg-center bg-cover flex items-center justify-center"
         style={{
           backgroundImage:
-            "url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFrTkvXdW6zpy1J1djyuWWYQxfhY4s5nYiyA&s')",
+            "url('https://www.schudio.com/wp-content/uploads/2024/08/best-class-blogs-banner.png')",
         }}
       >
         <div className="absolute inset-0 bg-black/50"></div>
