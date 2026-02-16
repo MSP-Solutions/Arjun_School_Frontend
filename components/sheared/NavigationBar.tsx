@@ -109,15 +109,15 @@ export function NavigationBar() {
 
             <hr />
             <Link
-              href="/news"
+              href="/blogs"
               className={` text-sm px-2  py-2  rounded-sm hover:underline  font-semibold ${
-                isActive("/news")
+                isActive("/blogs")
                   ? "bg-orange-500 text-white"
                   : "hover:bg-orange-500 hover:text-white"
               }`}
               onClick={() => setOpen(false)}
             >
-              News
+              Blogs
             </Link>
             <hr />
 
@@ -263,11 +263,11 @@ export function NavigationBar() {
             >
               <Link
                 className={`  ${
-                  isActive("/news") ? "bg-orange-500 text-white" : ""
+                  isActive("/blogs") ? "bg-orange-500 text-white" : ""
                 }`}
-                href="/news"
+                href="/blogs"
               >
-                News
+                Blogs
               </Link>
             </NavigationMenuLink>
           </NavigationMenuItem>

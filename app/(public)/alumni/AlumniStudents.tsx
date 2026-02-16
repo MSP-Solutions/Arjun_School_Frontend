@@ -197,7 +197,7 @@ const AlumniStudents: React.FC = () => {
                   setSelectedAlumni(member);
                   setOpen(true);
                 }}
-                className="bg-white shadow-md w-[200px] h-[270px] relative cursor-pointer hover:scale-105 transition"
+                className="bg-white shadow-md w-[200px] h-[290px] relative cursor-pointer hover:scale-105 transition"
               >
                 <div className="relative h-[200px]">
                   <Image
@@ -208,13 +208,14 @@ const AlumniStudents: React.FC = () => {
                   />
                 </div>
 
-                <div className="absolute bottom-[60px] left-0 w-full h-4 bg-orange-500 -skew-y-2" />
+                <div className="absolute bottom-[80px] left-0 w-full h-4 bg-orange-500 -skew-y-2" />
 
                 <div className="text-center p-3">
                   <h3 className="font-semibold text-black">{member.name}</h3>
-                  <p className="text-sm text-gray-500">
+                  <h3 className=" text-black">{member.workingAs} <i>({member.batch})</i></h3>
+                  {/* <p className="text-sm text-gray-500">
                     <i>({member.batch})</i>
-                  </p>
+                  </p> */}
                 </div>
               </div>
             ))}
@@ -233,7 +234,7 @@ const AlumniStudents: React.FC = () => {
       </div>
 
       {/* POPUP */}
-      <Dialog open={open} onOpenChange={setOpen}>
+      {/* <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-md">
           {selectedAlumni && (
             <>
@@ -265,7 +266,7 @@ const AlumniStudents: React.FC = () => {
             </>
           )}
         </DialogContent>
-      </Dialog>
+      </Dialog> */}
     </section>
   );
 };

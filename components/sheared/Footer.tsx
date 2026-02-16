@@ -97,10 +97,10 @@ const Footer = () => {
                 </Link>
 
                 <Link
-                  href="/news"
+                  href="/blogs"
                   className={` text-sm  rounded-sm hover:underline  font-semibold `}
                 >
-                  News
+                  Blogs
                 </Link>
 
                 <Link
@@ -152,7 +152,13 @@ const Footer = () => {
                   className="rounded mb-2"
                 />
                 <p className="text-sm">
-                  name - Mr. Vivek Panthi
+                  Mr. Vivek Panthi
+                </p>
+                <p className="text-sm">
+                 Vice Principal
+                </p>
+                <p className="text-sm">
+                  +977-9867195140
                 </p>
                 {/* <p className="text-sm">panthivivek@gmail.com</p>
                 <p className="text-sm">+977-980000000</p> */}

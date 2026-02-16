@@ -85,22 +85,22 @@ const NewsComponent = () => {
       >
         <div className="absolute inset-0 bg-black/50"></div>
         <div className="relative z-10 text-center text-white px-4">
-          <h2 className="text-4xl font-bold mb-2">News</h2>
+          <h2 className="text-4xl font-bold mb-2">Blogs</h2>
           <div className="flex justify-center gap-2">
             <Link href="/">Home</Link>
-            <span>/ News</span>
+            <span>/ blogs</span>
           </div>
         </div>
       </section>
 
       {/* Search */}
       <Container className="py-8 flex flex-wrap justify-between">
-        <h1 className="text-h2 text-primary">Latest News</h1>
+        <h1 className="text-h2 text-primary">Latest Blogs</h1>
 
         <div className="relative w-full md:w-1/2">
           <input
             type="text"
-            placeholder="Search news by author or title"
+            placeholder="Search blogs by author or title"
             value={search}
             onChange={e => setSearch(e.target.value)}
             className="
