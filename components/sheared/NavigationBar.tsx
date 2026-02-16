@@ -186,7 +186,7 @@ export function NavigationBar() {
 
   return (
     <div className="flex justify-between items-center sm:pl-4">
-      <div>
+      <button className="cursor-pointer" onClick={()=> route.push("/")}>
         <Image
           src="/toplogo.png"
           alt="School Logo"
@@ -194,7 +194,7 @@ export function NavigationBar() {
           height={50}
           className=""
         />
-      </div>
+      </button>
       <NavigationMenu className="z-10" viewport={isMobile}>
         <NavigationMenuList className="flex-wrap ">
           <NavigationMenuItem className="">

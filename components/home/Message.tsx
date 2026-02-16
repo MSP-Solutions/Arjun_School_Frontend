@@ -20,31 +20,32 @@ const Message: Message[] = [
     name: "Mr. Dhan Bahadur K.C",
     title: "Principal & Founder",
     quote:
-      "As the Principal and Founder of Arjun Boarding School, my greatest pride is watching our students grow not only academically, but also as kind, confident, and responsible individuals. We are committed to creating a safe, disciplined, and nurturing environment where every child is encouraged to discover their strengths and achieve their full potential.",
+      "As the Principal and Founder of Arjun Boarding School, my greatest satisfaction comes from seeing our students develop academically, socially, and morally. Our mission is to provide a safe, disciplined, and nurturing environment where every child is empowered to explore their abilities and achieve their fullest potential.",
     imageSrc: "/team/danBahadur.png",
   },
   {
     name: "Mr. Dilli Raj Bhusal",
     title: "Co-Founder",
     quote:
-      "Our vision at Arjun Boarding School has always been to provide holistic education that balances strong academics with character building, creativity, and life skills. We believe every child is unique, and our role as educators is to guide, support, and inspire them on their learning journey.",
+      "Our vision has always been to offer holistic education that blends academic excellence with character development, creativity, and practical life skills. We believe every child is unique, and our responsibility is to guide, inspire, and support them throughout their learning journey.",
     imageSrc: "/team/dilliRajbhusal.png",
   },
   {
     name: "Vivek Panthi",
     title: "Vice Principal",
     quote:
-      "Choosing Arjun Boarding School for my child has been one of the best decisions for our family. The teachers are caring, disciplined, and deeply committed to student growth. I’ve seen remarkable improvement in my child’s confidence, learning habits, and overall attitude toward education.",
+      "At Arjun Boarding Secondary School, we focus on building a learning culture that encourages curiosity, discipline, and confidence. We work closely with both students and parents to ensure that each child receives the guidance, motivation, and support needed for continuous growth.",
     imageSrc: "/team/vivekPanthi.jpeg",
   },
   {
     name: "Mr. Surya Bahadur Sen",
     title: "Board Member & Shareholder",
     quote:
-      "Arjun Boarding School stands out for its strong values, dedicated faculty, and clear educational vision. The school continuously strives for excellence while maintaining a nurturing atmosphere that supports both academic success and personal development of students.",
+      "Arjun Boarding Secondary School reflects a strong commitment to quality education, ethical values, and long-term student development. The institution’s dedication to academic standards and student well-being makes it a trusted choice for families and the community.",
     imageSrc: "/logo.png",
   },
 ];
+
 
 const MessageSection: React.FC = () => {
   return (

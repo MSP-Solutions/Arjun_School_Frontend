@@ -196,7 +196,7 @@ const GalleryComponent: React.FC = () => {
           )}
 
           <DialogFooter>
-            <Button onClick={() => setViewDialogOpen(false)}>Close</Button>
+            {/* <Button onClick={() => setViewDialogOpen(false)}>Close</Button> */}
           </DialogFooter>
         </DialogContent>
       </Dialog>

@@ -20,7 +20,6 @@ interface Testimonial {
 }
 
 const testimonials: Testimonial[] = [
-  
   {
     name: "Mr. Dhan Bahadur K.C",
     title: "Principal, Arjun Boarding School",
@@ -50,7 +49,7 @@ const testimonials: Testimonial[] = [
     imageSrc: "/team/dilliRajBhusal.png",
   },
   {
-    name: "Mrs. Roshan Bhusal",
+    name: "Mr. Roshan Bhusal",
     title: "Parent, Arjun Boarding School",
     quote:
       "As a parent, I am grateful for the care and dedication shown by the teachers at Arjun Boarding School. My child feels safe, motivated, and eager to learn every day. The school has played a vital role in building confidence and positive values.",
@@ -63,17 +62,15 @@ const testimonials: Testimonial[] = [
       "Arjun Boarding School has provided my child with a supportive and encouraging learning environment. The teachers genuinely care about student progress, and I have seen noticeable growth in my child’s confidence, discipline, and love for learning.",
     imageSrc: "/team/susan.png",
   },
- 
+
   {
-  name: "Mr. Mahendra Thapa",
-  title: "Parent, Arjun Boarding School",
-  quote:
-    "Since enrolling my child at Arjun Boarding School, I have noticed a positive change in both academics and behavior. The teachers are supportive, attentive, and always communicate with parents. I feel confident knowing my child is learning in a safe, disciplined, and caring environment.",
-  imageSrc: "/logo.png",
-}
-
+    name: "Mr. Mahendra Thapa",
+    title: "Parent, Arjun Boarding School",
+    quote:
+      "Since enrolling my child at Arjun Boarding School, I have noticed a positive change in both academics and behavior. The teachers are supportive, attentive, and always communicate with parents. I feel confident knowing my child is learning in a safe, disciplined, and caring environment.",
+    imageSrc: "/logo.png",
+  },
 ];
-
 
 const TestimonialSection: React.FC = () => {
   return (
