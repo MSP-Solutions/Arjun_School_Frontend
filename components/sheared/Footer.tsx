@@ -145,20 +145,20 @@ const Footer = () => {
               <div className="flex flex-col items-start md:items-start">
                 {/* Placeholder for officer image; replace with actual image URL */}
                 <Image
-                  src="/team/vivekPanthi.jpeg" // Replace with actual photo path
-                  alt="Vivek Panthi"
+                  src="/team/danBahadur.png" // Replace with actual photo path
+                  alt="Dan Bahadur"
                   width={100}
                   height={150}
                   className="rounded mb-2"
                 />
                 <p className="text-sm">
-                  Mr. Vivek Panthi
+                  Mr. Dan Bahadur K.C.
                 </p>
                 <p className="text-sm">
-                 Vice Principal
+                Principal
                 </p>
                 <p className="text-sm">
-                  +977-9867195140
+                  +977-9857027925
                 </p>
                 {/* <p className="text-sm">panthivivek@gmail.com</p>
                 <p className="text-sm">+977-980000000</p> */}

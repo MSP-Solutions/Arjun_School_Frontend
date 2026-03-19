@@ -17,18 +17,26 @@ interface Message {
 
 const Message: Message[] = [
   {
-    name: "Mr. Dhan Bahadur K.C",
+    name: "Mr. Dan Bahadur K.C.",
     title: "Principal & Founder",
     quote:
       "As the Principal and Founder of Arjun Boarding School, my greatest satisfaction comes from seeing our students develop academically, socially, and morally. Our mission is to provide a safe, disciplined, and nurturing environment where every child is empowered to explore their abilities and achieve their fullest potential.",
     imageSrc: "/team/danBahadur.png",
   },
+  // {
+  //   // name: "Mr. Dilli Raj Bhusal",
+  //   name: "Mr. Balkrishna Bhusal",
+  //   title: "Co-Founder",
+  //   quote:
+  //     "Our vision has always been to offer holistic education that blends academic excellence with character development, creativity, and practical life skills. We believe every child is unique, and our responsibility is to guide, inspire, and support them throughout their learning journey.",
+  //   imageSrc: "/team/dilliRajbhusal.png",
+  // },
   {
-    name: "Mr. Dilli Raj Bhusal",
-    title: "Co-Founder",
+    name: "Mr. Balkrishna Bhusal",
+    title: "Board of Director",
     quote:
       "Our vision has always been to offer holistic education that blends academic excellence with character development, creativity, and practical life skills. We believe every child is unique, and our responsibility is to guide, inspire, and support them throughout their learning journey.",
-    imageSrc: "/team/dilliRajbhusal.png",
+    imageSrc: "/team/balkrishnaK.jpeg",
   },
   {
     name: "Vivek Panthi",
@@ -38,11 +46,11 @@ const Message: Message[] = [
     imageSrc: "/team/vivekPanthi.jpeg",
   },
   {
-    name: "Mr. Surya Bahadur Sen",
-    title: "Board Member & Shareholder",
+    name: "Mr. Surya Bahadur K.C.",
+    title: "Board of Director",
     quote:
       "Arjun Boarding Secondary School reflects a strong commitment to quality education, ethical values, and long-term student development. The institution’s dedication to academic standards and student well-being makes it a trusted choice for families and the community.",
-    imageSrc: "/logo.png",
+    imageSrc: "/team/suryaB.jpeg",
   },
 ];
 

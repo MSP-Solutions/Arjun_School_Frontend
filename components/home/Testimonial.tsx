@@ -21,7 +21,7 @@ interface Testimonial {
 
 const testimonials: Testimonial[] = [
   {
-    name: "Mr. Dhan Bahadur K.C",
+    name: "Mr. Dan Bahadur K.C.",
     title: "Principal, Arjun Boarding School",
     quote:
       "Welcome to Arjun Boarding School, where education goes beyond textbooks. Our goal is to nurture well-rounded individuals by fostering curiosity, confidence, and compassion, preparing our students to face the future with integrity and purpose.",
@@ -35,11 +35,11 @@ const testimonials: Testimonial[] = [
     imageSrc: "/team/vivekPanthi.jpeg",
   },
   {
-    name: "Mr. Surya Bahadur Sen",
+    name: "Mr. Surya Bahadur K.C.",
     title: "Board Member & Shareholder, Arjun Boarding School",
     quote:
       "Arjun Boarding School is guided by strong values, clear vision, and a commitment to quality education. The institution continuously works toward maintaining high academic standards while ensuring a safe and supportive environment for every student.",
-    imageSrc: "/logo.png",
+    imageSrc: "/team/suryaB.jpeg",
   },
   {
     name: "Mr. Dilli Raj Bhusal",

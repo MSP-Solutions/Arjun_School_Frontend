@@ -3,11 +3,10 @@ import Container from "@/components/sheared/Container";
 import { Button } from "@/components/ui/button";
 import { Info } from "@/types/others";
 import { axiosInstance } from "@/utils/axiosinstance";
-import { Search } from "lucide-react";
+import { Loader, Search } from "lucide-react";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-
-
+import toast from "react-hot-toast";
 
 const ContactComponent: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -15,123 +14,145 @@ const ContactComponent: React.FC = () => {
     email: "",
     message: "",
   });
+  const [loadingSubmit , setLoadingSubmit] = useState<boolean>(false)
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const [data, setData] = useState<Info >();
-    useEffect(() => {
-      const fetchData = () => {
-        axiosInstance
-          .get("/api/contact")
-          .then(res => {
-            setData(res.data[0]);
-            console.log(res.data[0])
-          })
-          .catch(err => {
-            console.log(err);
-          });
-      };
-      fetchData();
-    }, []);
+  const [data, setData] = useState<Info>();
+  useEffect(() => {
+    const fetchData = () => {
+      axiosInstance
+        .get("/api/contact")
+        .then(res => {
+          setData(res.data[0]);
+          console.log(res.data[0]);
+        })
+        .catch(err => {
+          console.log(err);
+        });
+    };
+    fetchData();
+  }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    // You can add API call here to send the message
+    setLoadingSubmit(true)
+
+    try {
+      const res = await axiosInstance.post("/api/send-email", formData);
+
+      if (res.status === 200) {
+        toast.dismiss();
+        toast.success("Message sent successfully ");
+
+        //  Reset form
+        setFormData({
+          name: "",
+          email: "",
+          message: "",
+        });
+      }
+      setLoadingSubmit(false)
+    } catch (error) {
+      console.error(error);
+      toast.dismiss();
+      toast.error("Failed to send message ");
+      setLoadingSubmit(false)
+    }
   };
 
   const contacts = [
-  {
-    icon: (
-      <Search 
-        className="w-6 h-6 text-purple-500"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="2"
-          d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-        ></path>
-      </Search>
-    ),
-    title: "Email Address",
-    content: [`${data?.email}`],
-  },
-  {
-    icon: (
-      <svg
-        className="w-6 h-6 text-orange-500"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="2"
-          d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-        ></path>
-      </svg>
-    ),
-    title: "Phone",
-    content: [`${data?.phoneNumber}`],
-  },
-  {
-    icon: (
-      <svg
-        className="w-6 h-6 text-blue-500"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="2"
-          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-        ></path>
-      </svg>
-    ),
-    title: "Open Hours",
-    content: ["Sun - Fri", "8AM - 6PM"],
-  },
-  {
-    icon: (
-      <svg
-        className="w-6 h-6 text-green-500"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="2"
-          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-        ></path>
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="2"
-          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-        ></path>
-      </svg>
-    ),
-    title: "Location",
-    content: ["Resunga Municipality-01, Tamghas, Gulmi, Nepal"],
-  },
-];
+    {
+      icon: (
+        <Search
+          className="w-6 h-6 text-purple-500"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+          ></path>
+        </Search>
+      ),
+      title: "Email Address",
+      content: [`${data?.email}`],
+    },
+    {
+      icon: (
+        <svg
+          className="w-6 h-6 text-orange-500"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+          ></path>
+        </svg>
+      ),
+      title: "Phone",
+      content: [`${data?.phoneNumber}`],
+    },
+    {
+      icon: (
+        <svg
+          className="w-6 h-6 text-blue-500"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+          ></path>
+        </svg>
+      ),
+      title: "Open Hours",
+      content: ["Sun - Fri", "8AM - 6PM"],
+    },
+    {
+      icon: (
+        <svg
+          className="w-6 h-6 text-green-500"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+          ></path>
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+          ></path>
+        </svg>
+      ),
+      title: "Location",
+      content: ["Resunga Municipality-01, Tamghas, Gulmi, Nepal"],
+    },
+  ];
 
   return (
     <div>
@@ -157,7 +178,7 @@ const ContactComponent: React.FC = () => {
         </div>
       </section>
       <Container className=" w-full  shadow-md rounded-md">
-        <div className="flex justify-center space-x-4 p-4 sm:pb-10 pb-4 bg-white">
+        <div className="flex flex-wrap justify-center gap-4 p-4 sm:pb-10 pb-4 bg-white">
           {contacts.map((contact, index) => (
             <div
               key={index}
@@ -174,7 +195,7 @@ const ContactComponent: React.FC = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-2 sm:gap-10 gap-6 ">
+        <div className="grid grid-cols-1  sm:grid-cols-2 sm:gap-10 gap-6 ">
           <form
             onSubmit={handleSubmit}
             className="space-y-6 border rounded-lg p-6 shadow-sm bg-white"
@@ -191,6 +212,7 @@ const ContactComponent: React.FC = () => {
                 Name
               </label>
               <input
+              disabled={loadingSubmit}
                 type="text"
                 name="name"
                 value={formData.name}
@@ -206,6 +228,7 @@ const ContactComponent: React.FC = () => {
                 Email
               </label>
               <input
+              disabled={loadingSubmit}
                 type="email"
                 name="email"
                 value={formData.email}
@@ -221,6 +244,7 @@ const ContactComponent: React.FC = () => {
                 Message
               </label>
               <textarea
+              disabled={loadingSubmit}
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
@@ -231,10 +255,11 @@ const ContactComponent: React.FC = () => {
             </div>
 
             <Button
+            disabled={loadingSubmit}
               type="submit"
               className="  text-white font-medium py-2 rounded-md transition-colors shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
             >
-              Send Message
+              {loadingSubmit ? <span className="flex items-center justify-between gap-2"> <Loader className="animate-spin" /> Sending...</span> : "Send Message"}
             </Button>
           </form>
 

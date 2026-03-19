@@ -13,86 +13,22 @@ import "swiper/css/autoplay";
 import Container from "../sheared/Container";
 
 interface Partner {
-  name: string;
-  title: string;
-  quote: string;
   imageSrc: string;
 }
 
 const partners: Partner[] = [
   {
-    name: "collaboration name",
-    title: "Parent, LRI School",
-    quote:
-      "Its a wonderful school. The students get different facilities in L.R.I school.",
-    imageSrc:
-      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
+    imageSrc: "/partner/duke.png",
   },
   {
-    name: "Mrs. Yashodhara Pant",
-    title: "collaboration name",
-    quote:
-      "I am honored and privileged to use this platform to convey our commitment.",
-    imageSrc:
-      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
+    imageSrc: "/partner/goldLevel.png",
   },
   {
-    name: "collaboration name",
-    title: "Principal",
-    quote:
-      "I would like to welcome one and all to LRI, an institution where education transcends.",
-    imageSrc:
-      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
+    imageSrc: "/partner/silverLevel.png",
   },
   {
-    name: "collaboration name",
-    title: "collaboration name",
-    quote:
-      "Its a wonderful school. The students get different facilities in L.R.I school.",
-    imageSrc:
-      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
+    imageSrc: "/partner/connecting.png",
   },
-  {
-    name: "collaboration name",
-    title: "Founder Trustee",
-    quote:
-      "I am honored and privileged to use this platform to convey our commitment.",
-    imageSrc:
-      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
-  },
-  {
-    name: "collaboration name",
-    title: "Principal",
-    quote:
-      "I would like to welcome one and all to LRI, an institution where education transcends.",
-    imageSrc:
-      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
-  },
-  {
-    name: "collaboration name",
-    title: "Parent, LRI School",
-    quote:
-      "Its a wonderful school. The students get different facilities in L.R.I school.",
-    imageSrc:
-      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
-  },
-  {
-    name: "collaboration name",
-    title: "Founder Trustee",
-    quote:
-      "I am honored and privileged to use this platform to convey our commitment.",
-    imageSrc:
-      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
-  },
-  {
-    name: "collaboration name",
-    title: "Principal",
-    quote:
-      "I would like to welcome one and all to LRI, an institution where education transcends.",
-    imageSrc:
-      "https://media.istockphoto.com/id/1369899988/vector/handshake-sign-in-the-circle-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=auA4GuM2p-EmKmEgcFjIOUibPiXsuvTxfvRKB-EN7o8=",
-  },
-  // repeat as needed
 ];
 
 const PartnerSection: React.FC = () => {
@@ -105,12 +41,12 @@ const PartnerSection: React.FC = () => {
             OUR PARTNERS
           </p> */}
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800">
-             Our Collaboration
+            Our Collaboration
           </h2>
         </div>
 
         {/* Swiper */}
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto ">
           <Swiper
             modules={[Autoplay, Pagination]}
             loop
@@ -143,14 +79,11 @@ const PartnerSection: React.FC = () => {
                 <div className="flex flex-col items-center text-center px-4 mb-10">
                   <Image
                     src={partner.imageSrc}
-                    alt={partner.name}
-                    width={120}
-                    height={120}
-                    className="h-32 w-32 object-cover rounded-md"
+                    alt={"partner logos"}
+                    width={1000}
+                    height={1000}
+                    className="h-32 w-full object-contain rounded-md"
                   />
-                  <h3 className="mt-3 text-sm font-semibold text-gray-800">
-                    {partner.name}
-                  </h3>
                 </div>
               </SwiperSlide>
             ))}
