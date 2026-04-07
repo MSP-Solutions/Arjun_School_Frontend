@@ -17,9 +17,12 @@ import { MoveRight, Save } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { axiosMultipartInstance } from "@/utils/axiosinstance";
-import { GalleryFormValues, GalleryImage, GalleryResponse, PreviewImage } from "@/types/galery";
-
-
+import {
+  GalleryFormValues,
+  GalleryImage,
+  GalleryResponse,
+  PreviewImage,
+} from "@/types/galery";
 
 // ---------------- COMPONENT ----------------
 const GalleryPage: React.FC = () => {
@@ -179,10 +182,12 @@ const GalleryPage: React.FC = () => {
 
   // ---------------- SUBMIT ----------------
   const onSubmit: SubmitHandler<GalleryFormValues> = async data => {
+    // ---------------- VALIDATION ----------------
     if (!editing && previewImages.length === 0) {
       setImageError("Please select at least one image.");
       return;
     }
+
     if (editing && previewImages.length > 1) {
       setImageError("You can only select one image in edit mode.");
       return;
@@ -193,43 +198,52 @@ const GalleryPage: React.FC = () => {
       const formData = new FormData();
       formData.append("title", data.title || "");
 
-      // In edit mode, only send the new image if selected
+      // ---------------- EDIT MODE ----------------
       if (editing) {
-        if (previewImages[0]?.file)
+        // Only append new image if user selected one
+        if (previewImages[0]?.file) {
           formData.append("image", previewImages[0].file);
-      } else {
-        previewImages.forEach(img => {
-          if (img.file) formData.append("images", img.file);
-        });
-      }
+        }
 
-      if (editing) {
         const res = await axiosMultipartInstance.post<GalleryImage>(
           `/api/admin/gallery/${editing.id}`,
           formData,
         );
+
+        // Update the gallery state
         setGallery(prev =>
           prev.map(img => (img.id === editing.id ? res.data : img)),
         );
-        setUpdated(prev => !prev);
+        setUpdated(prev => !prev)
         toast.dismiss();
         toast.success("Gallery updated successfully!");
-      } else {
+      }
+      // ---------------- ADD MODE ----------------
+      else {
+        previewImages.forEach(img => {
+          if (img.file) formData.append("images", img.file);
+        });
+
         const res = await axiosMultipartInstance.post<GalleryImage[]>(
           "/api/admin/gallery",
           formData,
         );
-        if (Array.isArray(res.data)) setGallery(prev => [...prev, ...res.data]);
+
+        if (Array.isArray(res.data)) {
+          setGallery(prev => [...prev, ...res.data]);
+        }
         setUpdated(prev => !prev);
         toast.dismiss();
         toast.success("Gallery images added successfully!");
       }
 
+      // ---------------- RESET FORM ----------------
       reset({ title: "", images: [] });
       setPreviewImages([]);
       setEditing(null);
+      setImageError(null);
       setIsModalOpen(false);
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
       toast.error(editing ? "Failed to update" : "Failed to create");
     } finally {

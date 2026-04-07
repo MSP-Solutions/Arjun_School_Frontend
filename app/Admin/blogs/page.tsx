@@ -184,17 +184,72 @@ const AdminBlogPage: React.FC = () => {
     formData.append("publishDate", format(data.publishDate, "yyyy-MM-dd"));
     formData.append("author", data.author);
     formData.append("description", data.content);
-    if (data.imageUrl instanceof File) {
-      formData.append("image", data.imageUrl);
-    }
 
+    // Only append the file if it's a File (new upload)
+    const onSubmit: SubmitHandler<BlogFormValues> = data => {
+      // Require image only in add mode
+      if (!data.imageUrl && !editing) {
+        setImageError("Image is required");
+        toast.error("Image is required");
+        return;
+      }
+
+      setLoadingForm(true);
+      const formData = new FormData();
+      formData.append("title", data.title);
+      formData.append("publishDate", format(data.publishDate, "yyyy-MM-dd"));
+      formData.append("author", data.author);
+      formData.append("description", data.content);
+
+      // Append file with different field names based on mode
+      if (data.imageUrl instanceof File) {
+        if (editing) {
+          formData.append("file", data.imageUrl, data.imageUrl.name);
+        } else {
+          formData.append("image", data.imageUrl, data.imageUrl.name);
+        }
+      }
+
+      const request = editing
+        ? axiosMultipartInstance.post(`/api/admin/blog/${editing.id}`, formData)
+        : axiosMultipartInstance.post("/api/admin/blog/", formData);
+
+      request
+        .then(() => {
+          toast.dismiss();
+          toast.success(
+            editing ? "Blog updated successfully" : "Blog created successfully",
+          );
+          fetchBlogs();
+        })
+        .catch(err => {
+          console.error(err);
+          const message = err.response?.data?.message || "Something went wrong";
+          setImageError(message);
+          toast.dismiss();
+          toast.error(message);
+        })
+        .finally(() => {
+          setIsModalOpen(false);
+          setEditing(null);
+          setImagePreview(null);
+          setImageError(null);
+          setLoadingForm(false);
+        });
+    };
+
+    // Choose the correct endpoint
     const request = editing
       ? axiosMultipartInstance.post(`/api/admin/blog/${editing.id}`, formData)
       : axiosMultipartInstance.post("/api/admin/blog/", formData);
 
     request
       .then(() => fetchBlogs())
-      .catch(console.error)
+      .catch(err => {
+        console.error(err);
+        if (err.response?.data?.message)
+          setImageError(err.response.data.message);
+      })
       .finally(() => {
         setIsModalOpen(false);
         setEditing(null);
