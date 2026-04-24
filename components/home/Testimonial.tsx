@@ -6,9 +6,6 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 
 // Import Swiper styles
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/autoplay";
 import Container from "../sheared/Container";
 import { SiComma } from "react-icons/si";
 
@@ -43,10 +40,10 @@ const testimonials: Testimonial[] = [
   },
   {
     name: "Mr. Dilli Raj Bhusal",
-    title: "Co-Founder, Arjun Boarding School",
+    title: "Board of Directors, Arjun Boarding School",
     quote:
       "From the very beginning, our vision has been to provide holistic education that balances academics, character building, and life skills. At Arjun Boarding School, we believe every child deserves guidance, encouragement, and opportunities to discover their true potential.",
-    imageSrc: "/team/dilliRajBhusal.png",
+    imageSrc: "/team/dilliRaj.png",
   },
   {
     name: "Mr. Roshan Bhusal",
@@ -95,9 +92,9 @@ const TestimonialSection: React.FC = () => {
             pagination={{
               clickable: true,
               bulletClass:
-                "swiper-pagination-bullet w-3 h-3 rounded-full bg-gray-300 mx-1",
+                "swiper-pagination-bullet !w-3 !h-3 !rounded-full !bg-gray-300 !mx-1 cursor-pointer",
               bulletActiveClass:
-                "swiper-pagination-bullet-active bg-yellow-700 w-3 h-3 rounded-full",
+                "swiper-pagination-bullet-active !bg-yellow-700",
             }}
           >
             {testimonials.map((testimonial, index) => (
@@ -110,9 +107,11 @@ const TestimonialSection: React.FC = () => {
                     height={100}
                     className="rounded-full mb-6 h-20 w-20 object-cover"
                   />
+
                   <p className="text-gray-500 italic text-lg mb-6">
                     {testimonial.quote}
                   </p>
+
                   <div>
                     <h3 className="text-gray-800 font-semibold text-lg">
                       {testimonial.name}
@@ -121,6 +120,7 @@ const TestimonialSection: React.FC = () => {
                       {testimonial.title}
                     </p>
                   </div>
+
                   <div className="flex">
                     <SiComma className="text-primary text-4xl mt-4" />
                     <SiComma className="text-primary text-4xl mt-4" />

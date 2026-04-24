@@ -46,7 +46,7 @@ const PartnerSection: React.FC = () => {
         </div>
 
         {/* Swiper */}
-        <div className="max-w-7xl mx-auto ">
+        <div className="max-w-7xl  mx-auto ">
           <Swiper
             modules={[Autoplay, Pagination]}
             loop
@@ -76,7 +76,7 @@ const PartnerSection: React.FC = () => {
           >
             {partners.map((partner, index) => (
               <SwiperSlide key={index}>
-                <div className="flex flex-col items-center text-center px-4 mb-10">
+                <div className="flex flex-col items-center text-center justify-center px-4 mb-10">
                   <Image
                     src={partner.imageSrc}
                     alt={"partner logos"}
