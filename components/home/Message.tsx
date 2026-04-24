@@ -4,9 +4,7 @@ import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 // Import Swiper styles
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/autoplay";
+
 
 interface Message {
   name: string;
@@ -36,7 +34,7 @@ const Message: Message[] = [
     title: "Board of Director",
     quote:
       "Our vision has always been to offer holistic education that blends academic excellence with character development, creativity, and practical life skills. We believe every child is unique, and our responsibility is to guide, inspire, and support them throughout their learning journey.",
-    imageSrc: "/team/dilliRajBhusal.png",
+    imageSrc: "/team/dilliRaj.png",
   },
   {
     name: "Vivek Panthi",

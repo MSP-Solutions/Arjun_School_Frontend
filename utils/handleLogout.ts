@@ -5,7 +5,7 @@ const handleLogout = () => {
   try {
     // Clear all cookies
     clearCookies();
-
+    
     // Show success toast
     toast.dismiss(); // clear existing toasts
     toast.success("Logout successful!");
@@ -14,6 +14,14 @@ const handleLogout = () => {
     setTimeout(() => {
       window.location.reload();
     }, 500);
+
+    const route = window.location.pathname;
+    if (route.startsWith("/admin")) {
+      window.location.href = "/";
+    } else {
+      window.location.href = "/";
+    }
+    
   } catch (error) {
     console.error(error);
     toast.error("Logout failed!");
