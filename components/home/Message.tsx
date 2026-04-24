@@ -32,11 +32,11 @@ const Message: Message[] = [
   //   imageSrc: "/team/dilliRajbhusal.png",
   // },
   {
-    name: "Mr. Balkrishna Bhusal",
+    name: "Mr. Dilli Raj Bhusal",
     title: "Board of Director",
     quote:
       "Our vision has always been to offer holistic education that blends academic excellence with character development, creativity, and practical life skills. We believe every child is unique, and our responsibility is to guide, inspire, and support them throughout their learning journey.",
-    imageSrc: "/team/balkrishnaK.jpeg",
+    imageSrc: "/team/dilliRajBhusal.png",
   },
   {
     name: "Vivek Panthi",

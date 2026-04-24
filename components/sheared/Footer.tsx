@@ -139,9 +139,7 @@ const Footer = () => {
 
             {/* Information Officer Section */}
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold mb-4">
-                Vice Principal 
-              </h3>
+              <h3 className="text-lg font-semibold mb-4">Principal</h3>
               <div className="flex flex-col items-start md:items-start">
                 {/* Placeholder for officer image; replace with actual image URL */}
                 <Image
@@ -151,15 +149,9 @@ const Footer = () => {
                   height={150}
                   className="rounded mb-2"
                 />
-                <p className="text-sm">
-                  Mr. Dan Bahadur K.C.
-                </p>
-                <p className="text-sm">
-                Principal
-                </p>
-                <p className="text-sm">
-                  +977-9857027925
-                </p>
+                <p className="text-sm">Mr. Dan Bahadur K.C.</p>
+                <p className="text-sm">Principal</p>
+                <p className="text-sm">+977-9857027925</p>
                 {/* <p className="text-sm">panthivivek@gmail.com</p>
                 <p className="text-sm">+977-980000000</p> */}
               </div>
