@@ -11,6 +11,7 @@ import { Skeleton } from "../ui/skeleton";
 const Footer = () => {
   const { data, loading } = useContactInfo();
   const { aboutData, aboutLoading } = useAboutData();
+  const year = new Date().getFullYear();
   return (
     <div className="bg-primary">
       <footer className=" text-white  relative">
@@ -162,7 +163,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="bg-secondary sm:py-6 py-3 mt-8 relative">
           <div className="container mx-auto px-4 text-center text-white text-sm">
-            © 2025 All Right Reserved By Arjun Boarding School
+            © {year} All Right Reserved By Arjun Boarding School
           </div>
         </div>
       </footer>

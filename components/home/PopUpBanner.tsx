@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { axiosInstance } from "@/utils/axiosinstance";
-import { Skeleton } from "../ui/skeleton";
 
 interface PopUpData {
   id: number;
@@ -11,70 +10,84 @@ interface PopUpData {
 }
 
 const PopUpBanner: React.FC = () => {
-  const [show, setShow] = useState(true);
+  const [show, setShow] = useState<boolean>(false);
   const [popUpData, setPopUpData] = useState<PopUpData | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
+    let timer: NodeJS.Timeout;
+
     axiosInstance
       .get("/api/notice")
       .then(res => {
-        // Take ONLY the first item
+        // Take first notice only if it has a valid image
         if (Array.isArray(res.data) && res.data.length > 0) {
-          setPopUpData(res.data[0]);
+          const firstBanner = res.data[0];
+          if (
+            firstBanner &&
+            typeof firstBanner.image === "string" &&
+            firstBanner.image.trim() !== ""
+          ) {
+            setPopUpData(firstBanner);
+            timer = setTimeout(() => {
+              setShow(true);
+            }, 800);
+          }
         }
       })
       .catch(err => {
-        console.log(err);
-      })
-      .finally(() => {
-        setLoading(false);
+        console.error("Failed to load popup notice:", err);
       });
 
-    const timer = setTimeout(() => {
-      setShow(true);
-    }, 800);
-
-    return () => clearTimeout(timer);
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
-  //  Lock background scroll
+  // Lock background scroll only when popup banner is actively visible
   useEffect(() => {
-    document.body.style.overflow = show ? "hidden" : "auto";
+    if (show && popUpData?.image) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+
     return () => {
       document.body.style.overflow = "auto";
     };
-  }, [show]);
+  }, [show, popUpData]);
 
-  if (!show || !popUpData) return null;
+  if (!show || !popUpData || !popUpData.image) {
+    return null;
+  }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
-      <div className="relative w-full max-w-lg rounded-lg overflow-hidden shadow-xl">
+    <div
+      onClick={() => setShow(false)}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4"
+    >
+      <div
+        onClick={e => e.stopPropagation()}
+        className="relative w-full max-w-lg rounded-lg overflow-hidden shadow-xl"
+      >
         {/* Close Button */}
         <button
           onClick={() => setShow(false)}
-          className="absolute top-2 right-3 z-10 text-3xl font-bold  cursor-pointer text-black hover:text-red-400"
+          className="absolute top-2 right-3 z-10 text-3xl font-bold cursor-pointer text-black hover:text-red-400"
+          aria-label="Close popup banner"
         >
           ×
         </button>
 
         {/* Rendering First Image Only */}
-        {loading ? (
-          <div>
-            <Skeleton className="bg-gray-200 aspect-[4/4]" />{" "}
-          </div>
-        ) : popUpData.image ? (
-          <div className="relative w-full aspect-[4/4]">
-            <Image
-              src={popUpData.image ?? "/placeholder.png"}
-              alt="Popup Banner"
-              fill
-              className="object-cover"
-              priority
-            />
-          </div>
-        ) : null}
+        <div className="relative w-full aspect-[4/4]">
+          <Image
+            src={popUpData.image}
+            alt="Popup Banner"
+            fill
+            className="object-cover"
+            priority
+          />
+        </div>
       </div>
     </div>
   );

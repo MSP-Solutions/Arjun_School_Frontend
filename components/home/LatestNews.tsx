@@ -9,6 +9,15 @@ import { useRouter } from "next/navigation";
 const LatestNews = () => {
   const { loading, latestOne, latestThreeAfterOne } = useNews();
   const router = useRouter();
+
+  if (
+    !loading &&
+    (!latestOne || latestOne.length === 0) &&
+    (!latestThreeAfterOne || latestThreeAfterOne.length === 0)
+  ) {
+    return null;
+  }
+
   return (
     <Container>
       <div className="text-center mb-8 flex items-center justify-between">
@@ -55,8 +64,24 @@ const LatestNews = () => {
         </div>
 
         {/* News Cards */}
-        <div className="max-w-6xl mx-auto px-4 space-y-4  ">
-          {latestThreeAfterOne.map((item, index) => (
+        <div className="max-w-6xl mx-auto px-4 space-y-4 w-full">
+          {loading
+            ? Array.from({ length: 3 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="bg-white rounded-lg shadow-lg overflow-hidden sm:px-6 px-3 sm:py-4 py-2"
+                >
+                  <div className="flex sm:gap-4 gap-2">
+                    <Skeleton className="w-20 h-20 rounded" />
+                    <div className="flex-1 space-y-2">
+                      <Skeleton className="h-5 w-3/4" />
+                      <Skeleton className="h-4 w-full" />
+                      <Skeleton className="h-3 w-1/4" />
+                    </div>
+                  </div>
+                </div>
+              ))
+            : latestThreeAfterOne.map((item, index) => (
             <div
               key={index}
               className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 sm:px-6 px-3 sm:py-4 py-2"

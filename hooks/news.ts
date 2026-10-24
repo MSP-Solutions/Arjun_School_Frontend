@@ -11,11 +11,13 @@ const useNews = () => {
       setLoading(true);
 
       const res = await axiosInstance.get("/api/blog");
-      const blogs: BlogData[] = res?.data?.blogs || [];
+      const blogs: BlogData[] =
+        res?.data?.blogs || (Array.isArray(res?.data) ? res.data : []) || [];
 
-      setNews(blogs);
+      setNews(Array.isArray(blogs) ? blogs : []);
     } catch (error) {
-      console.log(error);
+      console.error("Failed to fetch news:", error);
+      setNews([]);
     } finally {
       setLoading(false);
     }

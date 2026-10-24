@@ -18,19 +18,29 @@ import { Skeleton } from "../ui/skeleton";
 const AlumniSection: React.FC = () => {
   const [ourAlumni, setOurAlumni] = useState<AlumniData[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+
   useEffect(() => {
     axiosInstance
-      .get("api/alumni")
+      .get("/api/alumni")
       .then(res => {
-        setOurAlumni(res.data.alumni);
+        const alumniList =
+          res.data?.alumni ||
+          (Array.isArray(res.data) ? res.data : []);
+        setOurAlumni(Array.isArray(alumniList) ? alumniList : []);
       })
       .catch(err => {
-        console.log(err);
+        console.error("Failed to fetch alumni:", err);
+        setOurAlumni([]);
       })
       .finally(() => {
         setLoading(false);
       });
   }, []);
+
+  if (!loading && (!ourAlumni || ourAlumni.length === 0)) {
+    return null;
+  }
+
   return (
     <Container className="bg-gray-50">
       <div className="py-8">
