@@ -67,16 +67,6 @@ const MessageSection: React.FC = () => {
         />
       </div>
 
-      {/* Globe icon - positioned absolutely */}
-      <div className="absolute right-10 top-20 hidden md:block">
-        <Image
-          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTArSmjV-TW2btwQJoRvVHHOCu4vZAc3d-AXw&s"
-          alt="Globe"
-          width={100}
-          height={100}
-        />
-      </div>
-
       {/* Testimonials container - positioned to overlap the background */}
       <div className="relative container mx-auto px-4 -mt-32 md:-mt-48 max-w-2xl md:max-w-5xl pb-16">
         <p className="text-white text-center sm:mb-4 mb-2">School Management</p>

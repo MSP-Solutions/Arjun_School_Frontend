@@ -6,11 +6,10 @@ import Container from "./Container";
 import { useContactInfo } from "@/hooks/useContactInfo";
 import Link from "next/link";
 import { useAboutData } from "@/hooks/aboutHooks";
-import { Skeleton } from "../ui/skeleton";
 
 const Footer = () => {
-  const { data, loading } = useContactInfo();
-  const { aboutData, aboutLoading } = useAboutData();
+  const { data } = useContactInfo();
+  const { aboutData } = useAboutData();
   const year = new Date().getFullYear();
   return (
     <div className="bg-primary">
@@ -33,15 +32,7 @@ const Footer = () => {
                 </div>
               </div>
               {/* <p className="text-sm ">Excellence in Education Since 1983 A.D.</p> */}
-              {aboutLoading ? (
-                <div className="space-y-2">
-                  <Skeleton className="w-full h-3" />
-                  <Skeleton className="w-full h-3" />
-                  <Skeleton className="w-full h-3" />
-                  <Skeleton className="w-[90%] h-3" />
-                  <Skeleton className="w-[50%] h-3" />
-                </div>
-              ) : aboutData && aboutData.length > 0 ? (
+              {aboutData.length > 0 ? (
                 (() => {
                   const aboutUsItem = aboutData.find(
                     item => item.title === "About Us",
@@ -119,21 +110,12 @@ const Footer = () => {
                 Contact Information
               </h3>
               <p className="text-sm">
-                Resunga Municipality-01, Tamghas, Gulmi, Nepal
+                {data?.location}
               </p>
               <div className="space-y-1 text-sm">
-                <div>
-                  {loading ? <Skeleton className="w-full h-3" /> : data?.email}
-                </div>
-              </div>
-              <div className="space-y-1 text-sm">
                 <div className="flex items-center gap-2">
-                  School:{" "}
-                  {loading ? (
-                    <Skeleton className="w-[60%] h-3" />
-                  ) : (
-                    data?.phoneNumber
-                  )}
+                  Principal:{" "}
+                  {data?.phoneNumber}
                 </div>
               </div>
             </div>
@@ -152,7 +134,9 @@ const Footer = () => {
                 />
                 <p className="text-sm">Mr. Dan Bahadur K.C.</p>
                 <p className="text-sm">Principal</p>
-                <p className="text-sm">+977-9857027925</p>
+                <a className="text-sm" href={`tel:${data?.phoneNumber}`}>
+                  {data?.phoneNumber}
+                </a>
                 {/* <p className="text-sm">panthivivek@gmail.com</p>
                 <p className="text-sm">+977-980000000</p> */}
               </div>

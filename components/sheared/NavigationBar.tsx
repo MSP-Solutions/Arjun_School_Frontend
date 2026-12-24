@@ -14,14 +14,11 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { useContactInfo } from "@/hooks/useContactInfo";
 import { MenuIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import * as React from "react";
-import { AiFillTikTok, AiOutlineFacebook } from "react-icons/ai";
-import { FaInstagram } from "react-icons/fa";
 
 export function NavigationBar() {
   const [open, setOpen] = React.useState<boolean>(false);
@@ -29,11 +26,11 @@ export function NavigationBar() {
 
   const pathname = usePathname();
 
-  const isActive = (href: string) => pathname === href;
+  const isActive = (href: string) =>
+    pathname === href ||
+    (href === "/blogs" && pathname.startsWith("/blogs/"));
 
   const route = useRouter();
-
-  const { data } = useContactInfo();
 
   if (isMobile) {
     return (
@@ -147,38 +144,6 @@ export function NavigationBar() {
             </Link>
             <hr />
           </nav>
-          <div className=" items-center gap-4 flex px-2">
-            <Link
-              href={`${data?.facebookLink}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-blue-600 transition"
-            >
-              <AiOutlineFacebook size={20} />
-            </Link>
-
-            <Link
-              href={`${data?.instaLink}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-pink-600 transition"
-            >
-              <FaInstagram size={20} />
-            </Link>
-
-            <Link
-              href={`${data?.tiktokLink}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-red-600 transition"
-            >
-              <AiFillTikTok size={20} />
-            </Link>
-
-            <Button className="md:flex hidden" variant="secondary">
-              <Link href="/contact-us">Contact Us</Link>
-            </Button>
-          </div>
         </SheetContent>
       </Sheet>
     );

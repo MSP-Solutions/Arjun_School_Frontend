@@ -1,42 +1,25 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 // New modular imports in Swiper 12
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { Autoplay, Pagination } from "swiper/modules";
 
 // Swiper styles
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import Container from "../sheared/Container";
-import { EventData } from "@/types/events";
-import { axiosInstance } from "@/utils/axiosinstance";
+import { publicEvents } from "@/lib/publicData";
 import { format } from "date-fns";
-import { EventListSkeleton } from "../Loading/user/EventsLoadingPage";
 import { useRouter } from "next/navigation";
 
 const EventsPage: React.FC = () => {
-  const [eventsData, setEventsData] = useState<EventData[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
   const router = useRouter();
 
-  useEffect(() => {
-    const fetchEvents = () => {
-      axiosInstance
-        .get("/api/events")
-        .then(res => {
-          setEventsData(res?.data?.events);
-          setLoading(false);
-        })
-        .then(err => {
-          console.log(err);
-          setLoading(false);
-        });
-    };
-    fetchEvents();
-  }, []);
+  if (publicEvents.length === 0) return null;
+
   return (
     <Container>
       <div className="font-sans bg-white m-0 p-5">
@@ -62,17 +45,7 @@ const EventsPage: React.FC = () => {
           navigation
           className="py-4 "
         >
-          {loading
-            ? Array.from({ length: 2 }).map((_, index) => {
-                return (
-                  <SwiperSlide key={index}>
-                    <EventListSkeleton />{" "}
-                  </SwiperSlide>
-                );
-              })
-            : eventsData.length === 0
-              ? null
-              : eventsData.map((event, idx) => (
+          {publicEvents.map((event, idx) => (
                   <SwiperSlide key={idx}>
                     <div className="bg-gray-50 border border-gray-300 rounded-lg p-4 flex flex-col sm:mb-10 mb-6">
                       <div className="flex items-center mb-2.5">

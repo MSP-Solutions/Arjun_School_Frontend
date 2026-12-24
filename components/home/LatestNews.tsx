@@ -25,7 +25,7 @@ const LatestNews = () => {
           Latest News
         </h2>
         <Button
-          onClick={() => router.push("/news")}
+          onClick={() => router.push("/blogs")}
           className="sm:px-8 sm:py-4 hover:bg-primary/90 "
         >
           View All News

@@ -19,7 +19,7 @@ const AlumniComponent: React.FC = () => {
 
         {/* Content */}
         <div className="relative z-10 flex flex-col gap-2  items-center justify-center h-full text-white text-center px-4 ">
-          <h2 className="text-h2 ">About Us</h2>
+          <h2 className="text-h2 ">Alumni</h2>
           <div className="flex  items-center justify-center text-white text-center px-4">
             <Link className="text-p text-white hover:text-secondary" href={"/"}>
               Home{" "}

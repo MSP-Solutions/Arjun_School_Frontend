@@ -4,11 +4,10 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Container from "../sheared/Container";
 import { Button } from "../ui/button";
-import { Skeleton } from "../ui/skeleton";
 
 const About = () => {
   const route = useRouter();
-  const { aboutData, aboutLoading } = useAboutData();
+  const { aboutData } = useAboutData();
   return (
     <Container>
       <div className="grid grid-cols-1 md:grid-cols-2 pra-gap items-center justify-between ">
@@ -22,15 +21,7 @@ const About = () => {
             Welcome to Arjun Bording School
           </p>
 
-          {aboutLoading ? (
-            <div className="space-y-2">
-              <Skeleton className="w-full h-3" />
-              <Skeleton className="w-full h-3" />
-              <Skeleton className="w-full h-3" />
-              <Skeleton className="w-[90%] h-3" />
-              <Skeleton className="w-[50%] h-3" />
-            </div>
-          ) : aboutData && aboutData.length > 0 ? (
+          {aboutData.length > 0 ? (
             (() => {
               const aboutUsItem = aboutData.find(
                 item => item.title === "About Us",
@@ -56,11 +47,7 @@ const About = () => {
             Discover More
           </Button>
         </div>
-        {aboutLoading ? (
-          <div className="space-y-2">
-            <Skeleton className="w-full h-[60vh]" />
-          </div>
-        ) : aboutData && aboutData.length > 0 ? (
+        {aboutData.length > 0 ? (
           (() => {
             const aboutUsItem = aboutData.find(
               item => item.title === "About Us",

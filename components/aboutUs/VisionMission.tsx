@@ -32,9 +32,7 @@ const VisionMission = () => {
           </p>
         </div>
         <Image
-          src={
-            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFrTkvXdW6zpy1J1djyuWWYQxfhY4s5nYiyA&s"
-          }
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFrTkvXdW6zpy1J1djyuWWYQxfhY4s5nYiyA&s"
           alt="School Image"
           width={1000}
           height={1000}
